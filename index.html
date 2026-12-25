@@ -1094,9 +1094,9 @@
       <div class="practice-card theme-cyan">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 1 of 9 &middot; Intuition</span>
-            <h2 id="title-ch1" class="card-title" tabindex="-1">Separate the Two Groups</h2>
-            <p class="card-subtitle">Slide the line until only the orange diamond is <span class="c-cyan">shaded</span>. A point on the line counts as shaded.</p>
+            <span class="card-eyebrow">Chapter 1 of 9 &middot; Warm up</span>
+            <h2 id="title-ch1" class="card-title" tabindex="-1">Linear separation of Two Groups</h2>
+            <p class="card-subtitle">Slide the line until only the orange diamond is in the <span class="c-cyan">shaded</span> zone.</p>
           </div>
           <div class="header-actions">
             <span id="ch1-status" class="status-pill fail" role="status"></span>
@@ -1108,7 +1108,7 @@
           <div class="sidebar-panel">
             <div class="tuning-section">
               <div class="section-kicker">
-                <span>Move the line</span>
+                <span>Move the boundary line</span>
                 <span class="mono">w₁ = 1, w₂ = 1 (fixed)</span>
               </div>
               <div id="ch1-controls"></div>
@@ -1116,8 +1116,8 @@
 
             <div class="table-section">
               <div class="section-kicker">
-                <span>The two groups</span>
-                <span class="mono">4 input pairs, 2 groups</span>
+                <span>How the two groups are defined</span>
+                <span class="mono">When we have two binary inputs (x₁, x₂) and one binary <span class="c-cyan">actual target y</span>, there are 4 possible combinations.</span>
               </div>
               <svg viewBox="0 0 340 168" width="100%" style="display:block;border-radius:14px;background:rgba(2, 8, 4,0.58);border:1px solid rgba(96, 200, 124,0.14);margin-bottom:0.1rem;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram mapping four input pairs (x1, x2) to two outcome groups">
                 <!-- Header Labels -->
@@ -1182,8 +1182,8 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line"></span> Dividing line</span>
-              <span class="lg-item"><span class="lg-circle"></span> Group A (0)</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Group B (1)</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A (y=0)</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B (y=1)</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1196,9 +1196,9 @@
       <div class="practice-card theme-emerald">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 2 of 9 &middot; Concept</span>
+            <span class="card-eyebrow">Chapter 2 of 9 &middot; A function that can adapt</span>
             <h2 id="title-ch2" class="card-title" tabindex="-1">The Perceptron</h2>
-            <p class="card-subtitle">The line in Chapter 1 came from a <strong>perceptron</strong>, a simple model of a neuron. Hover over or tap each block to see what it does.</p>
+            <p class="card-subtitle">The line in Chapter 1 came from a <strong>perceptron</strong>, a simplest form of a neuron network. Hover over or tap each block to check out each components.</p>
           </div>
         </div>
 
@@ -1208,7 +1208,7 @@
               <div class="ch2-truth-panel">
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;">
                   <span style="font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;color:#dcffe2;">Truth Table</span>
-                  <span class="mono" style="font-size:0.7rem;color:var(--dim);">from Ch. 1</span>
+                  <span class="mono" style="font-size:0.7rem;color:var(--dim);">a grid to summarize all scenarios</span>
                 </div>
                 <table class="data-table compact">
                   <thead>
@@ -1225,7 +1225,7 @@
                     <tr><td>1</td><td>1</td><td style="color:#ff9838;font-weight:700;">1</td></tr>
                   </tbody>
                 </table>
-                <p class="ch2-truth-note">A <strong>truth table</strong> lists the target y for each input pair: 0 is Group A, 1 is Group B.</p>
+                <p class="ch2-truth-note">A <strong>truth table</strong> lists the actual target y for each input pair.</p>
               </div>
 
               <div class="ch2-scroll">
@@ -1241,7 +1241,7 @@
                   <text x="55" y="14">Inputs</text>
                   <text x="172" y="14">Weights and bias</text>
                   <text x="311" y="14">Sum</text>
-                  <text x="481" y="14">Step</text>
+                  <text x="481" y="14">A Step function as the Activation function</text>
                   <text x="625" y="14">Output</text>
                 </g>
 
@@ -1312,7 +1312,7 @@
 
             <div class="ch2-info-bar track-emerald" id="ch2-info-bar" role="status" aria-live="polite">
               <span class="ch2-info-badge" id="ch2-info-badge">TIP</span>
-              <span id="ch2-info-text">Pick a block to see what it does.</span>
+              <span id="ch2-info-text">Click on a block to check out the description.</span>
             </div>
           </div>
 
@@ -1342,9 +1342,9 @@
       <div class="practice-card theme-cyan">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 3 of 9 &middot; One neuron</span>
+            <span class="card-eyebrow">Chapter 3 of 9 &middot; Single neuron</span>
             <h2 id="title-and" class="card-title" tabindex="-1">AND Gate</h2>
-            <p class="card-subtitle">AND outputs 1 only when both inputs are 1. These are the points from Chapter 1, but now you also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
+            <p class="card-subtitle">For AND aget, y = 1 only when both inputs are 1. (You already see this in Chapter 1). Now you can also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
           </div>
           <div class="header-actions">
             <span id="and-status" class="status-pill fail" role="status"></span>
@@ -1366,7 +1366,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Truth table</span>
-                <span class="mono">updates live</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table">
@@ -1392,7 +1392,7 @@
               <canvas id="and-canvas" role="img"></canvas>
             </div>
             <div class="canvas-legend">
-              <span class="lg-item"><span class="lg-line"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-line"></span> Boundary line</span>
               <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
               <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
@@ -1407,9 +1407,9 @@
       <div class="practice-card theme-amber">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 4 of 9 &middot; One neuron</span>
+            <span class="card-eyebrow">Chapter 4 of 9 &middot; Single neuron</span>
             <h2 id="title-or" class="card-title" tabindex="-1">OR Gate</h2>
-            <p class="card-subtitle">OR outputs 1 when at least one input is 1. Get all three orange diamonds <span class="c-amber">shaded (ŷ = 1)</span> and leave the blue circle out.</p>
+            <p class="card-subtitle">For OR gate, y = 1 when at least one input is 1. Seperate all three orange diamonds from the blue circle.</p>
           </div>
           <div class="header-actions">
             <span id="or-status" class="status-pill fail" role="status"></span>
@@ -1431,7 +1431,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Truth table</span>
-                <span class="mono">updates live</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table">
@@ -1496,7 +1496,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Truth table</span>
-                <span class="mono">updates live</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table">
@@ -1538,8 +1538,8 @@
         <div class="card-header">
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 6 of 9 &middot; Two neurons</span>
-            <h2 id="title-seq" class="card-title" tabindex="-1">Two Neurons: OR, Then NOT</h2>
-            <p class="card-subtitle">The output of N₁ is now the input of N₂. N₁ is already an OR gate. Tune <strong>N₂</strong> to flip its output, so only (0, 0) is <span class="c-emerald">shaded (ŷ = 1)</span>. This makes a NOR gate.</p>
+            <h2 id="title-seq" class="card-title" tabindex="-1">OR + NOT makes a NOR gate</h2>
+            <p class="card-subtitle"> N₁ (OR gate) and N₂ (NOT gate) are in series connection. Instead of flipping w₁₁ and w₁₂, tune <strong>N₂</strong> to flip its output and make orange diamond on the <span class="c-emerald">shaded</span> side. Together, they makes a NOR gate.</p>
           </div>
           <div class="header-actions">
             <span id="seq-status" class="status-pill fail" role="status"></span>
@@ -1556,7 +1556,7 @@
                 <span class="mono">steps of 0.1</span>
               </div>
 
-              <div class="seg-toggle" id="seq-tabs" role="group" aria-label="Choose a neuron to tune"></div>
+              <div class="seg-toggle" id="seq-tabs" role="group" aria-label="Choose to tune N₂"></div>
 
               <div id="seq-panes"></div>
               <p class="net-note" id="seq-note"></p>
@@ -1565,7 +1565,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Truth table</span>
-                <span class="mono">x &rarr; h₁ &rarr; ŷ</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table compact">
@@ -1593,7 +1593,7 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line amber"></span> N₁ boundary</span>
-              <span class="lg-item"><span class="lg-region"></span> Final output ŷ = 1</span>
+              <span class="lg-item"><span class="lg-region"></span> Shaded area</span>
               <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
               <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
@@ -1603,7 +1603,7 @@
 
         <div class="svg-stage">
           <div class="svg-head">
-            <span><strong>Trace an input pair.</strong> Bright wires carry 1, dim wires carry 0.</span>
+            <span><strong>Neuron network layout</span>
             <div class="seg-toggle" id="seq-trace" role="group" aria-label="Choose an input pair to follow"></div>
           </div>
           <div id="seq-schematic"></div>
@@ -1618,7 +1618,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 7 of 9 &middot; A two-layer network</span>
             <h2 id="title-xor" class="card-title" tabindex="-1">XOR Gate</h2>
-            <p class="card-subtitle">XOR outputs 1 when exactly one input is 1. One line can’t separate these points, so we use two. <strong>H₁ (OR)</strong> and <strong>H₂ (NAND)</strong> each draw a line, and <strong>O (AND)</strong> <span class="c-emerald">shades</span> the area where both output 1.</p>
+            <p class="card-subtitle">XOR outputs 1 when exactly one input is 1. We need two boundary lines: <strong>H₁ (OR gate)</strong> and <strong>H₂ (NAND gate)</strong>, and additionally an <strong>O (AND gate)</strong> to seperate two groups and put two orange diamond into the shaded area.</p>
           </div>
           <div class="header-actions">
             <span id="xor-status" class="status-pill fail" role="status"></span>
@@ -1644,7 +1644,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Truth table</span>
-                <span class="mono">updates live</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table compact">
@@ -1674,7 +1674,7 @@
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line amber"></span> H₁ boundary</span>
               <span class="lg-item"><span class="lg-line violet-dash"></span> H₂ boundary</span>
-              <span class="lg-item"><span class="lg-region"></span> Final output ŷ = 1</span>
+              <span class="lg-item"><span class="lg-region"></span> Shaded area</span>
               <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
               <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
@@ -1684,7 +1684,7 @@
 
         <div class="svg-stage">
           <div class="svg-head">
-            <span><strong>Trace an input pair.</strong> Bright wires carry 1, dim wires carry 0.</span>
+            <span><strong>Multilayer perceptron (MLP, a simple form of neuron network)</span>
             <div class="seg-toggle" id="xor-trace" role="group" aria-label="Choose an input pair to follow"></div>
           </div>
           <div id="xor-schematic"></div>
@@ -1692,9 +1692,7 @@
 
         <details class="hint-box">
           <summary>Why can’t one neuron do this?</summary>
-          <p>At (0, 0) and (1, 1), z must be negative: b &lt; 0 and w₁ + w₂ + b &lt; 0. Add these to get <strong>w₁ + w₂ + 2b &lt; 0</strong>.</p>
-          <p>At (1, 0) and (0, 1), z must be 0 or more: w₁ + b ≥ 0 and w₂ + b ≥ 0. Add these to get <strong>w₁ + w₂ + 2b ≥ 0</strong>.</p>
-          <p>Both can’t be true, so one neuron can’t do XOR.</p>
+          <p>Because the problem is not linearly separable, meaning no single straight line can divide the inputs that output <strong>1</strong> from the inputs that output <strong>0</strong>.</p>
         </details>
       </div>
     </section>
@@ -1704,13 +1702,13 @@
       <div class="practice-card theme-cyan">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 8 of 9 &middot; Practice</span>
+            <span class="card-eyebrow">Chapter 8 of 9 &middot; More than binary inputs</span>
             <h2 id="title-rand" class="card-title" tabindex="-1">Classify Eight Points</h2>
-            <p class="card-subtitle">Same neuron, but now the inputs can be decimals. Get all the orange diamonds <span class="c-cyan">shaded (ŷ = 1)</span> and none of the blue circles. There is always a line that works.</p>
+            <p class="card-subtitle">For some case (linearly separable problems), perceptron can handle non-binary inputs. Get all the orange diamonds into the <span class="c-cyan">shaded</span> group.</p>
           </div>
           <div class="header-actions">
             <span id="rand-status" class="status-pill fail" role="status"></span>
-            <button type="button" class="btn btn-amber" id="rand-new">New Points</button>
+            <button type="button" class="btn btn-amber" id="rand-new">Generate Random New Points</button>
             <button type="button" class="btn btn-cyan" id="rand-reveal">Show Solution</button>
             <button type="button" class="btn" id="rand-reset">Reset</button>
           </div>
@@ -1729,7 +1727,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>Data table</span>
-                <span class="mono">updates live</span>
+                <span class="mono">Goal: all PASS</span>
               </div>
               <div class="table-scroll">
                 <table class="data-table compact">
@@ -1755,7 +1753,7 @@
               <canvas id="rand-canvas" role="img"></canvas>
             </div>
             <div class="canvas-legend">
-              <span class="lg-item"><span class="lg-line"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-line"></span> Boundary line</span>
               <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
               <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
@@ -1771,8 +1769,8 @@
         <div class="card-header">
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 9 of 9 &middot; Wrap-up</span>
-            <h2 id="title-wrap" class="card-title" tabindex="-1">When One Line Isn’t Enough</h2>
-            <p class="card-subtitle">One perceptron draws one straight line. Here is how well that works on more realistic data.</p>
+            <h2 id="title-wrap" class="card-title" tabindex="-1">When Lineaer Isn’t Enough</h2>
+            <p class="card-subtitle">One perceptron can only draw the boundary with one line, it is very limited when compared to modern day AI.</p>
           </div>
           <div class="header-actions">
             <span class="status-pill pass">LAB COMPLETE</span>
@@ -1781,68 +1779,67 @@
 
         <div class="concept-grid data-grid">
           <div class="concept-tile">
-            <div class="dp-head"><span class="concept-symbol c-emerald">One line works</span><span class="dp-count" id="dp1-count"></span></div>
-            <span class="concept-name">Iris flowers: setosa or versicolor?</span>
+            <div class="dp-head"><span class="concept-symbol c-emerald">Valid one line boundary</span><span class="dp-count" id="dp1-count"></span></div>
+            <span class="concept-name">Apples versus Bananas</span>
             <div class="data-plot" id="dp1-plot"></div>
             <div class="canvas-legend">
-              <span class="lg-item"><span class="lg-circle"></span> Setosa</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Versicolor</span>
+              <span class="lg-item"><span class="lg-circle"></span> Apple</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Banana</span>
             </div>
-            <span class="concept-desc">Setosa petals are much smaller, so one line separates the two species. Data like this is called <strong>linearly separable</strong>.</span>
+            <span class="concept-desc">Using weight and color hue, you can seperate apples from bananas. Data like this is called <strong>linearly separable</strong>.</span>
           </div>
           <div class="concept-tile">
-            <div class="dp-head"><span class="concept-symbol c-rose">One line fails</span><span class="dp-count" id="dp2-count"></span></div>
-            <span class="concept-name">3D prints: good or failed?</span>
+            <div class="dp-head"><span class="concept-symbol c-rose">Failed one line boundary</span><span class="dp-count" id="dp2-count"></span></div>
+            <span class="concept-name">Overcook and undercook?</span>
             <div class="data-plot" id="dp2-plot"></div>
             <div class="canvas-legend">
-              <span class="lg-item"><span class="lg-circle"></span> Failed print</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Good print</span>
+              <span class="lg-item"><span class="lg-circle"></span> Failed batch</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Good batch</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
-            <span class="concept-desc">Good prints need the right speed and temperature, and there are failures on all sides. Even the best line gets 23 of 72 prints wrong.</span>
+            <span class="concept-desc">Making a good batch of cookie requires no overcook nor undercook. Since there are failors on all sides, linear seperation is not possible.</span>
           </div>
           <div class="concept-tile">
-            <div class="dp-head"><span class="concept-symbol c-violet">Four lines work</span><span class="dp-count" id="dp3-count"></span></div>
-            <span class="concept-name">Same 3D prints, two-layer network</span>
+            <div class="dp-head"><span class="concept-symbol c-violet">Multilayer nuerons</span><span class="dp-count" id="dp3-count"></span></div>
+            <span class="concept-name">Overcook and undercook: sovling with two-layer network</span>
             <div class="data-plot" id="dp3-plot"></div>
             <div class="canvas-legend">
-              <span class="lg-item"><span class="lg-circle"></span> Failed print</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Good print</span>
+              <span class="lg-item"><span class="lg-circle"></span> Failed batch</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Good batch</span>
             </div>
-            <span class="concept-desc">Four neurons draw four lines. A fifth neuron (AND) outputs 1 where all four output 1, the same idea as Chapter 7.</span>
+            <span class="concept-desc">With four neurons, we can draw four lines. Paired with a fifth neuron (AND), we can achieve linear seperation with MLP.</span>
           </div>
         </div>
-        <p class="dp-source">Iris data: real measurements, Anderson and Fisher (1936). 3D-print data: simulated.</p>
 
         <div class="act-section">
-          <h3 class="act-title">How Networks Learn: Step, Sigmoid, ReLU</h3>
-          <p class="card-subtitle">You set the weights by hand. A large network has billions of them, so a computer does it with <strong>gradient descent</strong>: change each weight a little to lower the error, then repeat. The slope tells it which way to go. Move z and compare the slopes.</p>
+          <h3 class="act-title">Better active function: Step, Sigmoid, ReLU</h3>
+          <p class="card-subtitle">In modern machine learning and AI (with lot's lot's lot's of computation), we need better update rule between each neuron network layer. So a neural network can learn effectively.</p>
           <div class="act-control" id="act-control"></div>
           <div class="concept-grid data-grid">
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-rose">Step</span><span class="dp-count">1 if z ≥ 0, else 0</span></div>
-              <span class="concept-name">Good for: gates you set by hand</span>
+              <span class="concept-name">Good for: single-layer perceptrons</span>
               <div class="data-plot" id="act-step"></div>
               <div class="act-read"><span>output <strong id="act-step-out"></strong></span><span>slope <strong class="c-rose" id="act-step-slope"></strong></span></div>
-              <span class="concept-desc">Move z from −2 to −1.9 and the output stays 0. Training can’t tell whether that change helped.</span>
+              <span class="concept-desc">Too rigid for training multi-layer networks because its completely flat slope gives gradient descent zero direction on how to adjust weights.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-cyan">Sigmoid</span><span class="dp-count">1 / (1 + e<sup>−z</sup>)</span></div>
-              <span class="concept-name">Good for: a final yes/no output</span>
+              <span class="concept-name">Good for: Binary classification outputs (e.g. cats or dogs)</span>
               <div class="data-plot" id="act-sigmoid"></div>
               <div class="act-read"><span>output <strong id="act-sigmoid-out"></strong></span><span>slope <strong class="c-cyan" id="act-sigmoid-slope"></strong></span></div>
-              <span class="concept-desc">Move z from −2 to −1.9 and the output goes from 0.12 to 0.13. Small, but it shows which way to go. The output can also be read as a probability.</span>
+              <span class="concept-desc">Smooth enough to let gradient descent work but will slow down your learning.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-emerald">ReLU</span><span class="dp-count">max(0, z)</span></div>
-              <span class="concept-name">Good for: hidden layers</span>
+              <span class="concept-name">Good for: Hidden layers in deep learning</span>
               <div class="data-plot" id="act-relu"></div>
               <div class="act-read"><span>output <strong id="act-relu-out"></strong></span><span>slope <strong class="c-emerald" id="act-relu-slope"></strong></span></div>
-              <span class="concept-desc">The slope is 1 for any positive z, no matter how large. For negative z the slope is 0, so the neuron doesn’t learn from that input.</span>
+              <span class="concept-desc">The modern default for hidden layers because it is fast to compute and keeps a strong, constant slope of 1 for all positive values.</span>
             </div>
           </div>
-          <h3 class="act-title act-uses">What These Networks Can Do</h3>
-          <p class="card-subtitle">The weights here were found by training, not by hand. Switch the hidden layers between sigmoid and ReLU and compare the boundaries. Sigmoid gives smooth curves. ReLU gives straight pieces joined together.</p>
+          <h3 class="act-title act-uses">See What Advanced Networks Can Seperate (Classify)</h3>
+          <p class="card-subtitle">The weights here were done by actual training. Check the difference of boundary layer between sigmoid and ReLU.</p>
           <div class="seg-toggle net-toggle" id="net-toggle" role="group" aria-label="Hidden layer function">
             <button type="button" class="seg-btn track-cyan" data-act="logistic">Sigmoid</button>
             <button type="button" class="seg-btn track-emerald" data-act="relu">ReLU</button>
@@ -1850,24 +1847,23 @@
           <div class="concept-grid data-grid net-grid">
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-cyan">Ring</span><span class="dp-count" id="net-ring-count"></span></div>
-              <span class="net-size">one hidden layer, 8 neurons</span>
+              <span class="net-size">Neuron network model: one hidden layer and 8 neurons</span>
               <div class="net-plot" id="net-ring"></div>
-              <span class="concept-desc">One group surrounds the other, like the 3D prints. The best single line gets 29 of 100 wrong.</span>
+              <span class="concept-desc">Overcook/undercook revisited.</span>
             </div>
             <div class="concept-tile">
-              <div class="dp-head"><span class="concept-symbol c-emerald">Two moons</span><span class="dp-count" id="net-moons-count"></span></div>
-              <span class="net-size">one hidden layer, 8 neurons</span>
+              <div class="dp-head"><span class="concept-symbol c-emerald">The S shape</span><span class="dp-count" id="net-moons-count"></span></div>
+              <span class="net-size">Neuron network model: one hidden layer annd 8 neurons</span>
               <div class="net-plot" id="net-moons"></div>
-              <span class="concept-desc">The groups curve around each other. The best single line gets 8 of 100 wrong.</span>
+              <span class="concept-desc">The best linear seperation method can only get up to 92% accuracy.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-violet">Spiral</span><span class="dp-count" id="net-spiral-count"></span></div>
-              <span class="net-size">two hidden layers, 16 neurons each</span>
+              <span class="net-size">Neuron network model: two hidden layers and 16 neurons each</span>
               <div class="net-plot" id="net-spiral"></div>
-              <span class="concept-desc">The hardest shape here, so this network is bigger. The best single line gets 32 of 100 wrong.</span>
+              <span class="concept-desc">The best linear seperation method can only get up to 68% accuracy.</span>
             </div>
           </div>
-          <p class="dp-source">Simulated dots, 100 in each graph. The last layer is a sigmoid in every network, so its output can be read as a probability.</p>
         </div>
       </div>
     </section>
