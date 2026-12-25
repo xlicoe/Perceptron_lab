@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perceptron Lab | ENR-145</title>
+  <style>
+    /* VT323 by Peter Hull, SIL Open Font License. Embedded so the page works offline. */
+    @font-face { font-family: "VT323"; src: url(data:font/woff2;base64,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) format("woff2"); }
+
+    :root {
+      /* Base colors */
+      --bg: #050d08;
+      --bg-deep: #030805;
+      --card: rgba(8, 26, 14, 0.55);
+      --card-border: rgba(96, 200, 124, 0.16);
+      --divider: rgba(96, 200, 124, 0.12);
+      --ink: #dcffe2;
+      --muted: #a0d9ab;
+      --dim: #7db98a;
+
+      /* Accent Palette */
+      --cyan: #3fe9ff;
+      --cyan-soft: rgba(63, 233, 255, 0.12);
+      --cyan-border: rgba(63, 233, 255, 0.36);
+
+      --amber: #ffc533;
+      --amber-soft: rgba(255, 197, 51, 0.12);
+      --amber-border: rgba(255, 197, 51, 0.36);
+
+      --violet: #cf90ff;
+      --violet-soft: rgba(207, 144, 255, 0.12);
+      --violet-border: rgba(207, 144, 255, 0.36);
+
+      --emerald: #45ff83;
+      --emerald-soft: rgba(69, 255, 131, 0.14);
+      --emerald-border: rgba(69, 255, 131, 0.42);
+
+      --rose: #ff6f66;
+      --rose-soft: rgba(255, 111, 102, 0.14);
+      --rose-border: rgba(255, 111, 102, 0.42);
+
+      /* System fonts only, so the page works offline */
+      --font-sans: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+      --font-crt: "VT323", ui-monospace, Menlo, Consolas, monospace;
+      --bezel: 14px;
+      --bezel-color: #b9b29c;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(63, 233, 255, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 36%, rgba(255, 197, 51, 0.06), transparent 36%),
+        radial-gradient(circle at 50% 82%, rgba(207, 144, 255, 0.08), transparent 40%);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 84px; /* space for fixed bottom progress bar */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slim Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(4, 12, 7, 0.82);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      width: 94%;
+      margin: 0 auto;
+      padding: 0.7rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      background-color: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .chapter-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: rgba(2, 8, 4, 0.75);
+      border: 1px solid var(--divider);
+      padding: 0.22rem;
+      border-radius: 999px;
+    }
+
+    .ch-pill {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--dim);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      cursor: not-allowed;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      opacity: 0.55;
+    }
+
+    .ch-pill.unlocked {
+      color: var(--muted);
+      cursor: pointer;
+      opacity: 1;
+    }
+
+    .ch-pill.unlocked:hover {
+      color: var(--ink);
+      background-color: rgba(96, 200, 124, 0.12);
+    }
+
+    .ch-pill.active {
+      color: #050d08;
+      background-color: var(--cyan);
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .ch-pill.active.cyan { background-color: var(--cyan); }
+    .ch-pill.active.amber { background-color: var(--amber); }
+    .ch-pill.active.violet { background-color: var(--violet); }
+    .ch-pill.active.emerald { background-color: var(--emerald); }
+
+    .ch-pill.done::after {
+      content: " ✓";
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1360px;
+      width: 94%;
+      margin: 0 auto;
+      padding: 1.75rem 0 2.5rem;
+    }
+
+    .chapter {
+      display: none;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .chapter.is-active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .practice-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.65rem 1.8rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .practice-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 999px;
+      opacity: 0.72;
+    }
+
+    .practice-card.theme-cyan::before { background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+    .practice-card.theme-emerald::before { background: linear-gradient(90deg, transparent, var(--emerald), transparent); }
+    .practice-card.theme-amber::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+    .practice-card.theme-violet::before { background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.05rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+    }
+
+    .card-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .theme-cyan .card-eyebrow { color: var(--cyan); }
+    .theme-emerald .card-eyebrow { color: var(--emerald); }
+    .theme-amber .card-eyebrow { color: var(--amber); }
+    .theme-violet .card-eyebrow { color: var(--violet); }
+
+    .card-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-subtitle {
+      font-size: 0.98rem;
+      color: #c4f0cc;
+      margin-top: 0.2rem;
+      max-width: 78ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .status-pill.fail {
+      color: var(--rose);
+      background-color: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .status-pill.pass {
+      color: var(--emerald);
+      background-color: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      box-shadow: 0 0 18px rgba(69, 255, 131, 0.2);
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: rgba(4, 12, 7, 0.55);
+      border: 1px solid var(--card-border);
+      padding: 0.38rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: rgba(96, 200, 124, 0.35);
+      background-color: rgba(8, 26, 14, 0.82);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-cyan { color: var(--cyan); border-color: var(--cyan-border); background-color: var(--cyan-soft); }
+    .btn-cyan:hover:not(:disabled) { color: #ecfeff; border-color: var(--cyan); background-color: rgba(63, 233, 255, 0.22); }
+
+    .btn-amber { color: var(--amber); border-color: var(--amber-border); background-color: var(--amber-soft); }
+    .btn-amber:hover:not(:disabled) { color: #fffbeb; border-color: var(--amber); background-color: rgba(255, 197, 51, 0.22); }
+
+    .btn-violet { color: var(--violet); border-color: var(--violet-border); background-color: var(--violet-soft); }
+    .btn-violet:hover:not(:disabled) { color: #ede9fe; border-color: var(--violet); background-color: rgba(207, 144, 255, 0.22); }
+
+    .btn-primary {
+      background-color: var(--cyan);
+      color: #050d08;
+      border-color: var(--cyan);
+      font-weight: 700;
+      padding: 0.5rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #a6f6ff;
+      color: #050d08;
+      border-color: #a6f6ff;
+    }
+
+    .c-cyan { color: var(--cyan); }
+    .c-amber { color: var(--amber); }
+    .c-violet { color: var(--violet); }
+    .c-emerald { color: var(--emerald); }
+    .c-rose { color: var(--rose); }
+
+    /* Controls on the left, graph on the right */
+    .option-a-grid {
+      display: grid;
+      grid-template-columns: minmax(310px, 36%) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+      margin-top: 1.25rem;
+    }
+
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.15rem;
+      min-width: 0;
+    }
+
+    .tuning-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-kicker .mono { text-transform: none; letter-spacing: 0; }
+
+    .control-row + .control-row { margin-top: 0.7rem; }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(34px, max-content) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Each colored control sets --tc, used by its slider and buttons */
+    .track-cyan { --tc: var(--cyan); --tc-soft: var(--cyan-soft); --tc-border: var(--cyan-border); }
+    .track-amber { --tc: var(--amber); --tc-soft: var(--amber-soft); --tc-border: var(--amber-border); }
+    .track-violet { --tc: var(--violet); --tc-soft: var(--violet-soft); --tc-border: var(--violet-border); }
+    .track-emerald { --tc: var(--emerald); --tc-soft: var(--emerald-soft); --tc-border: var(--emerald-border); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 22px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: rgba(96, 200, 124, 0.3); }
+    input[type="range"]::-moz-range-track { height: 5px; border-radius: 999px; background: rgba(96, 200, 124, 0.3); }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6.5px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--tc);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--tc);
+    }
+
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .card-title:focus { outline: none; }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.26rem;
+      background-color: rgba(2, 8, 4, 0.72);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      padding: 0.16rem;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 7px;
+      background-color: rgba(20, 66, 34, 0.55);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .step-btn:hover { background-color: rgba(40, 120, 62, 0.72); }
+    .step-btn:active { transform: scale(0.92); }
+
+    .step-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 50px;
+      text-align: center;
+    }
+
+    /* Hint box */
+    .hint-box {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background-color: rgba(2, 8, 4, 0.55);
+      border: 1px solid var(--divider);
+      font-size: 0.92rem;
+      color: #c4f0cc;
+      line-height: 1.55;
+    }
+    .hint-box strong { color: var(--ink); }
+
+    /* Concept cards */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .concept-tile {
+      padding: 1.05rem 1.15rem;
+      border-radius: 16px;
+      background-color: rgba(2, 8, 4, 0.55);
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .concept-symbol {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .concept-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .concept-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Chapter 2 Full-Width Interactive Schematic */
+    .ch2-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-top: 1.25rem;
+    }
+
+    .ch2-node {
+      cursor: pointer;
+      outline: none;
+      transition: opacity 0.22s ease, filter 0.22s ease;
+    }
+
+    .ch2-node:focus {
+      outline: none;
+    }
+
+    .ch2-svg.has-focus .ch2-node:not(.is-active) {
+      opacity: 0.4;
+    }
+
+    .ch2-node.is-active {
+      opacity: 1;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+    }
+
+    .ch2-z-eq {
+      opacity: 0.42;
+      filter: grayscale(0.7);
+      transition: opacity 0.22s ease, filter 0.22s ease;
+    }
+
+    .ch2-z-eq.is-lit {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(69, 255, 131, 0.35));
+    }
+
+    .ch2-stage-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .ch2-truth-panel {
+      background-color: rgba(4, 12, 7, 0.65);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ch2-truth-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 900px) {
+      .ch2-stage-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .ch2-info-bar {
+      width: 100%;
+      max-width: 820px;
+      min-height: 66px;
+      padding: 0.72rem 1rem;
+      border-radius: 14px;
+      background-color: rgba(4, 12, 7, 0.85);
+      border: 1px solid var(--tc-border);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+      transition: border-color 0.18s ease;
+    }
+
+    .ch2-info-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.24rem 0.6rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      color: var(--tc);
+      background-color: var(--tc-soft);
+      border: 1px solid var(--tc-border);
+    }
+
+    .ch2-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .ch2-summary-card {
+      padding: 0.9rem 1.05rem;
+      border-radius: 16px;
+      background-color: rgba(2, 8, 4, 0.58);
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ch2-summary-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .ch2-summary-eq {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ch2-summary-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 780px) {
+      .ch2-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Segmented buttons */
+    .seg-toggle {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.28rem;
+      background-color: rgba(2, 8, 4, 0.75);
+      border: 1px solid var(--divider);
+      padding: 0.22rem;
+      border-radius: 12px;
+      margin-bottom: 0.15rem;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.42rem 0.3rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn[aria-pressed="true"] { background-color: var(--tc-soft); color: var(--tc); box-shadow: inset 0 0 0 1px var(--tc-border); }
+
+    .net-pane { display: none; flex-direction: column; }
+    .net-pane.is-active { display: flex; }
+    .net-note { font-size: 0.84rem; color: var(--emerald); margin-top: 0.6rem; }
+    .net-note:empty { display: none; }
+
+    /* Truth tables */
+    .table-section {
+      border-top: 1px solid var(--divider);
+      padding-top: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed; /* columns never move as values change */
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.data-table th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 0.46rem 0.32rem;
+      text-align: center;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 0.68rem 0.32rem;
+      text-align: center;
+      border-bottom: 1px solid var(--divider);
+      color: #cdf7d4;
+    }
+
+    table.data-table .col-z { width: 23%; }
+    table.data-table .col-status { width: 22%; }
+    table.data-table td.out { font-weight: 700; }
+    table.data-table tr.is-traced td { background-color: rgba(96, 200, 124, 0.12); }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    table.data-table.compact td { font-size: 0.86rem; padding: 0.5rem 0.22rem; }
+    table.data-table.compact th { padding: 0.44rem 0.2rem; }
+
+    .badge-row {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .badge-pass { color: var(--emerald); background-color: var(--emerald-soft); }
+    .badge-fail { color: var(--rose); background-color: var(--rose-soft); }
+
+    /* Graphs */
+    .graph-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      height: 440px;
+      flex: none;
+      position: relative;
+      border-radius: 18px;
+      background-color: rgba(2, 8, 4, 0.68);
+      border: 1px solid var(--divider);
+      padding: 0.65rem;
+      overflow: hidden;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .eq-overlay {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      padding: 0.42rem 0.86rem;
+      border-radius: 999px;
+      background-color: rgba(4, 12, 7, 0.80);
+      border: 1px solid rgba(96, 200, 124, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .eq-overlay.xor-overlay {
+      border-radius: 14px;
+      padding: 0.48rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .lg-circle { width: 10px; height: 10px; border-radius: 50%; background-color: #4fb9ff; }
+    .lg-diamond { width: 9px; height: 9px; background-color: #ff9838; transform: rotate(45deg); margin: 0 2px; }
+    .lg-line { width: 20px; height: 0; border-top: 2.5px solid var(--cyan); }
+    .lg-line.amber { border-top-color: var(--amber); }
+    .lg-line.violet-dash { border-top-color: var(--violet); border-top-style: dashed; }
+    .lg-region { width: 13px; height: 13px; border-radius: 4px; background: rgba(69, 255, 131, 0.28); border: 1px solid var(--emerald); }
+    .lg-miss { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rose); }
+
+    /* Network schematics */
+    .svg-stage {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background-color: rgba(2, 8, 4, 0.55);
+      border: 1px solid var(--divider);
+      text-align: center;
+    }
+
+    .svg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1.25rem;
+      margin-bottom: 0.8rem;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .svg-head strong { color: var(--ink); }
+    .svg-head .seg-toggle { min-width: 300px; margin: 0; }
+
+    .svg-stage svg { width: 100%; max-width: 1000px; height: auto; display: block; margin: 0 auto; }
+    .svg-stage text { text-anchor: middle; }
+    .net-col { font: 600 12px var(--font-sans); fill: var(--muted); }
+    .net-title { font: 700 14px var(--font-sans); fill: var(--ink); }
+    .net-small { font: 600 12.5px var(--font-mono); }
+    .net-weight { font: 700 12px var(--font-mono); }
+    .net-wire { transition: opacity 0.15s ease; }
+    .net-wire.is-off { opacity: 0.28; }
+
+    /* Fixed Bottom Progress Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: rgba(4, 12, 7, 0.90);
+      border-top: 1px solid var(--card-border);
+      padding: 0.7rem 0;
+    }
+
+    .bottom-inner {
+      max-width: 1360px;
+      width: 94%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: rgba(96, 200, 124, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    /* Chapter 9 data graphs */
+    .data-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .data-grid .concept-symbol { font-family: var(--font-sans); }
+    .dp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .dp-count { font: 700 0.84rem var(--font-mono); color: var(--ink); white-space: nowrap; }
+    .data-plot svg { display: block; width: 100%; height: auto; }
+    .dp-tick { font: 11.5px var(--font-mono); fill: #a0d9ab; text-anchor: middle; }
+    .dp-tick.dp-left { text-anchor: end; }
+    .dp-axis { font: 600 12.5px var(--font-sans); fill: #c4f0cc; text-anchor: middle; }
+    .act-section { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--divider); }
+    .act-title { font: 400 1.6rem/1.1 var(--font-crt); color: var(--ink); }
+    .act-control { max-width: 460px; margin-top: 1rem; }
+    .act-read { display: flex; justify-content: space-around; font-size: 0.88rem; color: var(--muted); white-space: pre; }
+    .act-read strong:not([class]) { color: var(--ink); }
+    .act-uses { margin-top: 1.5rem; }
+    .net-toggle { max-width: 320px; margin-top: 1rem; }
+    .net-size { font-size: 0.82rem; color: var(--muted); }
+    .net-plot svg { display: block; width: 100%; height: auto; }
+    .dp-source { margin-top: 0.8rem; font-size: 0.84rem; color: var(--muted); }
+    @media (max-width: 900px) { .data-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    details.hint-box { margin-top: 1.15rem; }
+    details.hint-box summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    details.hint-box p { margin-top: 0.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 980px) {
+      .option-a-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+      .canvas-stage { height: auto; }
+      .canvas-stage canvas { height: 330px; }
+      .eq-overlay, .eq-overlay.xor-overlay { position: static; width: fit-content; max-width: 100%; margin: 0 auto 0.6rem; text-align: left; box-shadow: none; }
+      .practice-card { padding: 1.35rem 1.2rem; }
+      .chapter-dots { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .brand > * { white-space: nowrap; }
+      .brand > :last-child { display: none; }
+      .ch2-scroll { overflow-x: auto; }
+      .ch2-svg { min-width: 560px; }
+      .progress-meta span:last-child { display: none; }
+      .btn-primary { white-space: nowrap; }
+      .eq-overlay { font-size: 0.74rem; }
+      .svg-stage { overflow-x: auto; }
+      .svg-stage svg { min-width: 620px; }
+      .svg-head .seg-toggle { min-width: 0; width: 100%; }
+    }
+
+    /* ==================== CRT monitor look ==================== */
+    body {
+      background: #050d08;
+      padding: var(--bezel) var(--bezel) calc(84px + var(--bezel));
+    }
+    /* Monitor frame. Its shadow fills everything outside the curved screen. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: var(--bezel);
+      z-index: 90;
+      pointer-events: none;
+      border-radius: 20px;
+      box-shadow: 0 0 0 3px #2a2822, 0 0 0 60px var(--bezel-color), inset 0 0 90px rgba(0, 0, 0, 0.55);
+    }
+    /* Scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: var(--bezel);
+      z-index: 80;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.13) 2px 3px);
+    }
+    .topbar { top: var(--bezel); background-color: #050d08; }
+    .bottom-bar { left: var(--bezel); right: var(--bezel); bottom: var(--bezel); background-color: #050d08; }
+    .topbar-inner, .bottom-inner { width: 95%; }
+
+    /* Square corners everywhere except round markers */
+    main *:not(.lg-circle):not(.lg-miss), .topbar *, .bottom-bar * { border-radius: 2px !important; }
+    main svg rect { rx: 2px; }
+    .practice-card { box-shadow: 0 0 24px rgba(69, 255, 131, 0.07); }
+    .practice-card::before { left: 0; right: 0; }
+
+    .brand-title, .card-title, .card-eyebrow, .ch-pill, .btn, .status-pill, .brand-badge, .section-kicker > span:first-child, .data-grid .concept-symbol {
+      font-family: var(--font-crt);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .brand-title { font-size: 1.6rem; line-height: 1; }
+    .brand-badge { font-size: 1.05rem; line-height: 1.1; }
+    .card-title { font-size: 2.1rem; line-height: 1.1; }
+    .card-eyebrow { font-size: 1.1rem; }
+    .section-kicker > span:first-child { font-size: 1.12rem; }
+    .data-grid .concept-symbol { font-size: 1.5rem; line-height: 1.1; }
+    .ch-pill, .ch-pill.active { font-size: 1.08rem; font-weight: 400; line-height: 1.15; padding: 0.22rem 0.42rem; }
+    .chapter-dots { gap: 0.1rem; }
+    .ch-pill.done::after { content: "✓"; }
+    .btn, .btn-primary { font-size: 1.12rem; font-weight: 400; line-height: 1.2; }
+    .status-pill { font-size: 1.15rem; line-height: 1.15; }
+
+    .brand-title, .card-title, .data-grid .concept-symbol { text-shadow: 0 0 14px rgba(69, 255, 131, 0.55); }
+    .eq-overlay { background-color: #030805; }
+    .card-subtitle { font-size: 0.93rem; max-width: 88ch; }
+    .hint-box, .concept-desc { font-size: 0.86rem; }
+
+    .brand-title::after {
+      content: "";
+      display: inline-block;
+      width: 0.42em;
+      height: 0.72em;
+      margin-left: 0.25em;
+      background: currentColor;
+      animation: cursor 1.2s steps(1) infinite;
+    }
+    @keyframes cursor { 50% { opacity: 0; } }
+
+    @media (max-width: 560px) {
+      :root { --bezel: 6px; }
+      .brand > * { font-size: 1.2rem; }
+      .btn, .btn-primary { font-size: 1rem; padding: 0.36rem 0.6rem; }
+      .progress-meta { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slim Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Perceptron Lab</span>
+        <span class="brand-badge">ENR-145</span>
+        <span style="font-size:0.76rem;color:var(--muted);font-weight:500;padding-left:0.55rem;border-left:1px solid var(--divider);white-space:nowrap;">Coe College Engineering Physics</span>
+      </div>
+      <nav class="chapter-dots" id="chapter-nav" aria-label="Chapters">
+        <button type="button" class="ch-pill">1. Separate</button>
+        <button type="button" class="ch-pill">2. Anatomy</button>
+        <button type="button" class="ch-pill">3. AND</button>
+        <button type="button" class="ch-pill">4. OR</button>
+        <button type="button" class="ch-pill">5. NAND</button>
+        <button type="button" class="ch-pill">6. Chain</button>
+        <button type="button" class="ch-pill">7. XOR</button>
+        <button type="button" class="ch-pill">8. Classify</button>
+        <button type="button" class="ch-pill">9. Wrap-Up</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== CHAPTER 1: SEPARATE TWO GROUPS ==================== -->
+    <section class="chapter is-active" data-chapter="0" aria-labelledby="title-ch1">
+      <div class="practice-card theme-cyan">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 1 of 9 &middot; Intuition</span>
+            <h2 id="title-ch1" class="card-title" tabindex="-1">Separate the Two Groups</h2>
+            <p class="card-subtitle">Slide the line until only the orange diamond is <span class="c-cyan">shaded</span>. A point on the line counts as shaded.</p>
+          </div>
+          <div class="header-actions">
+            <span id="ch1-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn" id="ch1-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Move the line</span>
+                <span class="mono">w₁ = 1, w₂ = 1 (fixed)</span>
+              </div>
+              <div id="ch1-controls"></div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>The two groups</span>
+                <span class="mono">4 input pairs, 2 groups</span>
+              </div>
+              <svg viewBox="0 0 340 168" width="100%" style="display:block;border-radius:14px;background:rgba(2, 8, 4,0.58);border:1px solid rgba(96, 200, 124,0.14);margin-bottom:0.1rem;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram mapping four input pairs (x1, x2) to two outcome groups">
+                <!-- Header Labels -->
+                <text x="58" y="20" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" font-weight="700" fill="#a0d9ab">INPUTS (x₁, x₂)</text>
+                <text x="172" y="20" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" font-weight="700" fill="#a0d9ab">TARGET y</text>
+                <text x="276" y="20" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" font-weight="700" fill="#a0d9ab">GROUP</text>
+
+                <!-- Connectors to Group A (0) -->
+                <line x1="96" y1="44" x2="150" y2="44" stroke="#4fb9ff" stroke-width="1.5" opacity="0.7"/>
+                <line x1="96" y1="74" x2="150" y2="74" stroke="#4fb9ff" stroke-width="1.5" opacity="0.7"/>
+                <line x1="96" y1="104" x2="150" y2="104" stroke="#4fb9ff" stroke-width="1.5" opacity="0.7"/>
+                <path d="M 194 44 C 210 44, 210 74, 222 74" fill="none" stroke="#4fb9ff" stroke-width="1.5" opacity="0.8"/>
+                <line x1="194" y1="74" x2="222" y2="74" stroke="#4fb9ff" stroke-width="1.5" opacity="0.8"/>
+                <path d="M 194 104 C 210 104, 210 74, 222 74" fill="none" stroke="#4fb9ff" stroke-width="1.5" opacity="0.8"/>
+
+                <!-- Connector to Group B (1) -->
+                <line x1="96" y1="138" x2="150" y2="138" stroke="#ff9838" stroke-width="1.5" opacity="0.85"/>
+                <line x1="194" y1="138" x2="222" y2="138" stroke="#ff9838" stroke-width="1.5" opacity="0.85"/>
+
+                <!-- Input Pills -->
+                <rect x="20" y="32" width="76" height="24" rx="7" fill="rgba(79, 185, 255,0.12)" stroke="rgba(79, 185, 255,0.45)" stroke-width="1.2"/>
+                <text x="58" y="48" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="#e0f2fe">(0, 0)</text>
+
+                <rect x="20" y="62" width="76" height="24" rx="7" fill="rgba(79, 185, 255,0.12)" stroke="rgba(79, 185, 255,0.45)" stroke-width="1.2"/>
+                <text x="58" y="78" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="#e0f2fe">(0, 1)</text>
+
+                <rect x="20" y="92" width="76" height="24" rx="7" fill="rgba(79, 185, 255,0.12)" stroke="rgba(79, 185, 255,0.45)" stroke-width="1.2"/>
+                <text x="58" y="108" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="#e0f2fe">(1, 0)</text>
+
+                <rect x="20" y="126" width="76" height="24" rx="7" fill="rgba(255, 152, 56,0.14)" stroke="rgba(255, 152, 56,0.55)" stroke-width="1.2"/>
+                <text x="58" y="142" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="#ffedd5">(1, 1)</text>
+
+                <!-- Outcome Nodes -->
+                <rect x="150" y="32" width="44" height="24" rx="7" fill="rgba(79, 185, 255,0.18)" stroke="#4fb9ff" stroke-width="1.3"/>
+                <text x="172" y="48" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="800" fill="#4fb9ff">0</text>
+
+                <rect x="150" y="62" width="44" height="24" rx="7" fill="rgba(79, 185, 255,0.18)" stroke="#4fb9ff" stroke-width="1.3"/>
+                <text x="172" y="78" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="800" fill="#4fb9ff">0</text>
+
+                <rect x="150" y="92" width="44" height="24" rx="7" fill="rgba(79, 185, 255,0.18)" stroke="#4fb9ff" stroke-width="1.3"/>
+                <text x="172" y="108" text-anchor="middle" font-size="11.5" font-family="ui-monospace, monospace" font-weight="800" fill="#4fb9ff">0</text>
+
+                <rect x="150" y="125" width="44" height="26" rx="8" fill="rgba(255, 152, 56,0.18)" stroke="#ff9838" stroke-width="1.3"/>
+                <text x="172" y="142" text-anchor="middle" font-size="12" font-family="ui-monospace, monospace" font-weight="800" fill="#ff9838">1</text>
+
+                <!-- Group Pills -->
+                <rect x="222" y="52" width="102" height="40" rx="10" fill="rgba(79, 185, 255,0.10)" stroke="rgba(79, 185, 255,0.45)" stroke-width="1.3"/>
+                <circle cx="242" cy="72" r="5.5" fill="#4fb9ff"/>
+                <text x="281" y="76" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#e0f2fe">Group A</text>
+
+                <rect x="222" y="118" width="102" height="40" rx="10" fill="rgba(255, 152, 56,0.12)" stroke="rgba(255, 152, 56,0.55)" stroke-width="1.3"/>
+                <polygon points="242,131 248,138 242,145 236,138" fill="#ff9838"/>
+                <text x="281" y="142" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" fill="#ffedd5">Group B</text>
+
+              </svg>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <canvas id="ch1-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line"></span> Dividing line</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A (0)</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B (1)</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2: ANATOMY & CONCEPT ==================== -->
+    <section class="chapter" data-chapter="1" aria-labelledby="title-ch2">
+      <div class="practice-card theme-emerald">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 2 of 9 &middot; Concept</span>
+            <h2 id="title-ch2" class="card-title" tabindex="-1">The Perceptron</h2>
+            <p class="card-subtitle">The line in Chapter 1 came from a <strong>perceptron</strong>, a simple model of a neuron. Hover over or tap each block to see what it does.</p>
+          </div>
+        </div>
+
+        <div class="ch2-layout">
+          <div class="canvas-stage" style="height:auto;min-height:380px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.15rem;padding:1.45rem 1.35rem;">
+            <div class="ch2-stage-grid">
+              <div class="ch2-truth-panel">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;">
+                  <span style="font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;color:#dcffe2;">Truth Table</span>
+                  <span class="mono" style="font-size:0.7rem;color:var(--dim);">from Ch. 1</span>
+                </div>
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td class="c-cyan">0</td></tr>
+                    <tr><td>0</td><td>1</td><td class="c-cyan">0</td></tr>
+                    <tr><td>1</td><td>0</td><td class="c-cyan">0</td></tr>
+                    <tr><td>1</td><td>1</td><td style="color:#ff9838;font-weight:700;">1</td></tr>
+                  </tbody>
+                </table>
+                <p class="ch2-truth-note">A <strong>truth table</strong> lists the target y for each input pair: 0 is Group A, 1 is Group B.</p>
+              </div>
+
+              <div class="ch2-scroll">
+              <svg class="ch2-svg" id="ch2-svg" viewBox="0 0 680 236" width="100%" style="max-width:820px;height:auto;margin:0 auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive perceptron diagram">
+                <defs>
+                  <marker id="arr-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3fe9ff"/></marker>
+                  <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc533"/></marker>
+                  <marker id="arr-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#cf90ff"/></marker>
+                </defs>
+
+                <!-- Column headings -->
+                <g text-anchor="middle" font-size="12" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#a0d9ab">
+                  <text x="55" y="14">Inputs</text>
+                  <text x="172" y="14">Weights and bias</text>
+                  <text x="311" y="14">Sum</text>
+                  <text x="481" y="14">Step</text>
+                  <text x="625" y="14">Output</text>
+                </g>
+
+                <!-- Inputs -->
+                <g class="ch2-node" data-ch2="inputs" tabindex="0" aria-label="Inputs">
+                  <rect x="20" y="28" width="70" height="44" rx="12" fill="rgba(63, 233, 255,0.12)" stroke="#3fe9ff" stroke-width="1.6"/>
+                  <text x="55" y="55" text-anchor="middle" font-size="15" font-family="monospace" font-weight="800" fill="#e0f2fe">x₁</text>
+                  <rect x="20" y="96" width="70" height="44" rx="12" fill="rgba(63, 233, 255,0.12)" stroke="#3fe9ff" stroke-width="1.6"/>
+                  <text x="55" y="123" text-anchor="middle" font-size="15" font-family="monospace" font-weight="800" fill="#e0f2fe">x₂</text>
+                </g>
+
+                <!-- Weights -->
+                <g class="ch2-node" data-ch2="weights" tabindex="0" aria-label="Weights">
+                  <line x1="92" y1="50" x2="252" y2="100" stroke="#3fe9ff" stroke-width="2" marker-end="url(#arr-c)"/>
+                  <rect x="144" y="62" width="56" height="24" rx="7" fill="#030805" stroke="#3fe9ff"/>
+                  <text x="172" y="78" text-anchor="middle" font-size="13" font-family="monospace" font-weight="700" fill="#3fe9ff">× w₁</text>
+                  <line x1="92" y1="118" x2="252" y2="118" stroke="#3fe9ff" stroke-width="2" marker-end="url(#arr-c)"/>
+                  <rect x="144" y="106" width="56" height="24" rx="7" fill="#030805" stroke="#3fe9ff"/>
+                  <text x="172" y="122" text-anchor="middle" font-size="13" font-family="monospace" font-weight="700" fill="#3fe9ff">× w₂</text>
+                </g>
+
+                <!-- Bias: a constant input of 1, times b -->
+                <g class="ch2-node" data-ch2="bias" tabindex="0" aria-label="Bias">
+                  <rect x="20" y="164" width="70" height="44" rx="12" fill="rgba(255, 197, 51,0.12)" stroke="#ffc533" stroke-width="1.6"/>
+                  <text x="55" y="191" text-anchor="middle" font-size="15" font-family="monospace" font-weight="800" fill="#fef3c7">1</text>
+                  <line x1="92" y1="186" x2="252" y2="136" stroke="#ffc533" stroke-width="2" marker-end="url(#arr-a)"/>
+                  <rect x="144" y="150" width="56" height="24" rx="7" fill="#030805" stroke="#ffc533"/>
+                  <text x="172" y="166" text-anchor="middle" font-size="13" font-family="monospace" font-weight="700" fill="#ffc533">× b</text>
+                </g>
+
+                <!-- Weighted sum -->
+                <g class="ch2-node" data-ch2="sum" tabindex="0" aria-label="Weighted sum">
+                  <rect x="256" y="80" width="110" height="76" rx="18" fill="rgba(69, 255, 131,0.12)" stroke="#45ff83" stroke-width="1.6"/>
+                  <text x="311" y="128" text-anchor="middle" font-size="30" font-weight="800" fill="#d1fae5">Σ</text>
+                </g>
+
+                <!-- Equation, dimmed until the sum block is selected -->
+                <g class="ch2-z-eq" id="ch2-z-eq">
+                  <line x1="311" y1="158" x2="311" y2="188" stroke="#45ff83" stroke-width="1.4" stroke-dasharray="3,3"/>
+                  <rect x="204" y="188" width="214" height="30" rx="9" fill="#030805" stroke="#45ff83" stroke-width="1.2"/>
+                  <text x="311" y="207" text-anchor="middle" font-size="12.5" font-family="ui-monospace, monospace" font-weight="700" fill="#dcffe2">z = <tspan fill="#3fe9ff">w₁</tspan>·x₁ + <tspan fill="#3fe9ff">w₂</tspan>·x₂ + <tspan fill="#ffc533">b</tspan></text>
+                </g>
+
+                <line x1="368" y1="118" x2="420" y2="118" stroke="#cf90ff" stroke-width="2" marker-end="url(#arr-v)"/>
+                <text x="392" y="109" text-anchor="middle" font-size="14" font-family="monospace" font-weight="700" fill="#c4b5fd">z</text>
+
+                <!-- Step function, plotted against z -->
+                <g class="ch2-node" data-ch2="step" tabindex="0" aria-label="Step function">
+                  <rect x="424" y="80" width="114" height="76" rx="18" fill="rgba(207, 144, 255,0.12)" stroke="#cf90ff" stroke-width="1.6"/>
+                  <line x1="442" y1="130" x2="520" y2="130" stroke="#a0d9ab" stroke-width="1"/>
+                  <line x1="481" y1="94" x2="481" y2="134" stroke="#a0d9ab" stroke-width="1" stroke-dasharray="2,2"/>
+                  <path d="M 442 130 L 481 130 L 481 100 L 520 100" fill="none" stroke="#c4b5fd" stroke-width="2.8" stroke-linejoin="round"/>
+                  <g font-size="10.5" font-family="monospace" fill="#ddd6fe" text-anchor="middle">
+                    <text x="472" y="104">1</text><text x="481" y="147">z = 0</text>
+                  </g>
+                </g>
+
+                <line x1="540" y1="118" x2="592" y2="118" stroke="#cf90ff" stroke-width="2" marker-end="url(#arr-v)"/>
+
+                <!-- Output -->
+                <g class="ch2-node" data-ch2="output" tabindex="0" aria-label="Output">
+                  <rect x="596" y="90" width="58" height="56" rx="14" fill="rgba(69, 255, 131,0.12)" stroke="#45ff83" stroke-width="1.6"/>
+                  <text x="625" y="124" text-anchor="middle" font-size="18" font-family="monospace" font-weight="800" fill="#45ff83">ŷ</text>
+                </g>
+              </svg>
+              </div>
+            </div>
+
+            <div class="ch2-info-bar track-emerald" id="ch2-info-bar" role="status" aria-live="polite">
+              <span class="ch2-info-badge" id="ch2-info-badge">TIP</span>
+              <span id="ch2-info-text">Pick a block to see what it does.</span>
+            </div>
+          </div>
+
+          <div class="ch2-summary-grid">
+            <div class="ch2-summary-card">
+              <span class="ch2-summary-kicker">Input</span>
+              <span class="ch2-summary-eq c-cyan">x₁, x₂ &isin; {0, 1}</span>
+              <span class="ch2-summary-desc">Two inputs, 0 or 1. You choose w₁, w₂, and b.</span>
+            </div>
+            <div class="ch2-summary-card">
+              <span class="ch2-summary-kicker">Output</span>
+              <span class="ch2-summary-eq c-violet">ŷ = 1 if z &ge; 0, else 0</span>
+              <span class="ch2-summary-desc">1 on the shaded side, 0 on the other side.</span>
+            </div>
+            <div class="ch2-summary-card">
+              <span class="ch2-summary-kicker">Check</span>
+              <span class="ch2-summary-eq c-emerald">ŷ = y &rarr; PASS</span>
+              <span class="ch2-summary-desc">The prediction should match the target in all 4 rows.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3: BINARY AND ==================== -->
+    <section class="chapter" data-chapter="2" aria-labelledby="title-and">
+      <div class="practice-card theme-cyan">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 3 of 9 &middot; One neuron</span>
+            <h2 id="title-and" class="card-title" tabindex="-1">AND Gate</h2>
+            <p class="card-subtitle">AND outputs 1 only when both inputs are 1. These are the points from Chapter 1, but now you also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
+          </div>
+          <div class="header-actions">
+            <span id="and-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn btn-cyan" id="and-reveal">Show Solution</button>
+            <button type="button" class="btn" id="and-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+              <div id="and-controls"></div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Truth table</span>
+                <span class="mono">updates live</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th class="col-z">z</th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="and-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay" id="and-eq"></div>
+              <canvas id="and-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4: BINARY OR ==================== -->
+    <section class="chapter" data-chapter="3" aria-labelledby="title-or">
+      <div class="practice-card theme-amber">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 4 of 9 &middot; One neuron</span>
+            <h2 id="title-or" class="card-title" tabindex="-1">OR Gate</h2>
+            <p class="card-subtitle">OR outputs 1 when at least one input is 1. Get all three orange diamonds <span class="c-amber">shaded (ŷ = 1)</span> and leave the blue circle out.</p>
+          </div>
+          <div class="header-actions">
+            <span id="or-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn btn-amber" id="or-reveal">Show Solution</button>
+            <button type="button" class="btn" id="or-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+              <div id="or-controls"></div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Truth table</span>
+                <span class="mono">updates live</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th class="col-z">z</th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="or-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay" id="or-eq"></div>
+              <canvas id="or-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line amber"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 5: BINARY NAND ==================== -->
+    <section class="chapter" data-chapter="4" aria-labelledby="title-nand">
+      <div class="practice-card theme-violet">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 5 of 9 &middot; Negative weights</span>
+            <h2 id="title-nand" class="card-title" tabindex="-1">NAND Gate</h2>
+            <p class="card-subtitle">NAND is the opposite of AND: it outputs 0 only when both inputs are 1. The line is already in a good spot, but the wrong side is <span class="c-violet">shaded (ŷ = 1)</span>. Try negative weights.</p>
+          </div>
+          <div class="header-actions">
+            <span id="nand-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn btn-violet" id="nand-reveal">Show Solution</button>
+            <button type="button" class="btn" id="nand-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+              <div id="nand-controls"></div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Truth table</span>
+                <span class="mono">updates live</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th class="col-z">z</th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nand-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay" id="nand-eq"></div>
+              <canvas id="nand-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line" style="border-color:var(--violet)"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 6: SEQUENTIAL 2-NEURON CHAIN (OR -> NOT = NOR) ==================== -->
+    <section class="chapter" data-chapter="5" aria-labelledby="title-seq">
+      <div class="practice-card theme-emerald">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 6 of 9 &middot; Two neurons</span>
+            <h2 id="title-seq" class="card-title" tabindex="-1">Two Neurons: OR, Then NOT</h2>
+            <p class="card-subtitle">The output of N₁ is now the input of N₂. N₁ is already an OR gate. Tune <strong>N₂</strong> to flip its output, so only (0, 0) is <span class="c-emerald">shaded (ŷ = 1)</span>. This makes a NOR gate.</p>
+          </div>
+          <div class="header-actions">
+            <span id="seq-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn" style="color:var(--emerald);border-color:var(--emerald-border);background-color:var(--emerald-soft);" id="seq-reveal">Show Solution</button>
+            <button type="button" class="btn" id="seq-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+
+              <div class="seg-toggle" id="seq-tabs" role="group" aria-label="Choose a neuron to tune"></div>
+
+              <div id="seq-panes"></div>
+              <p class="net-note" id="seq-note"></p>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Truth table</span>
+                <span class="mono">x &rarr; h₁ &rarr; ŷ</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th>h<sub>1</sub></th>
+                      <th class="col-z">z<sub>2</sub></th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="seq-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay xor-overlay" id="seq-eq"></div>
+              <canvas id="seq-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line amber"></span> N₁ boundary</span>
+              <span class="lg-item"><span class="lg-region"></span> Final output ŷ = 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <div class="svg-head">
+            <span><strong>Trace an input pair.</strong> Bright wires carry 1, dim wires carry 0.</span>
+            <div class="seg-toggle" id="seq-trace" role="group" aria-label="Choose an input pair to follow"></div>
+          </div>
+          <div id="seq-schematic"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 7: 2-2-1 MLP XOR ==================== -->
+    <section class="chapter" data-chapter="6" aria-labelledby="title-xor">
+      <div class="practice-card theme-violet">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 7 of 9 &middot; A two-layer network</span>
+            <h2 id="title-xor" class="card-title" tabindex="-1">XOR Gate</h2>
+            <p class="card-subtitle">XOR outputs 1 when exactly one input is 1. One line can’t separate these points, so we use two. <strong>H₁ (OR)</strong> and <strong>H₂ (NAND)</strong> each draw a line, and <strong>O (AND)</strong> <span class="c-emerald">shades</span> the area where both output 1.</p>
+          </div>
+          <div class="header-actions">
+            <span id="xor-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn btn-violet" id="xor-reveal">Show Solution</button>
+            <button type="button" class="btn" id="xor-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+
+              <div class="seg-toggle" id="xor-tabs" role="group" aria-label="Choose a neuron to tune"></div>
+
+              <div id="xor-panes"></div>
+              <p class="net-note" id="xor-note"></p>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Truth table</span>
+                <span class="mono">updates live</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th>h<sub>1</sub></th>
+                      <th>h<sub>2</sub></th>
+                      <th class="col-z">z<sub>o</sub></th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="xor-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay xor-overlay" id="xor-eq"></div>
+              <canvas id="xor-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line amber"></span> H₁ boundary</span>
+              <span class="lg-item"><span class="lg-line violet-dash"></span> H₂ boundary</span>
+              <span class="lg-item"><span class="lg-region"></span> Final output ŷ = 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <div class="svg-head">
+            <span><strong>Trace an input pair.</strong> Bright wires carry 1, dim wires carry 0.</span>
+            <div class="seg-toggle" id="xor-trace" role="group" aria-label="Choose an input pair to follow"></div>
+          </div>
+          <div id="xor-schematic"></div>
+        </div>
+
+        <details class="hint-box">
+          <summary>Why can’t one neuron do this?</summary>
+          <p>At (0, 0) and (1, 1), z must be negative: b &lt; 0 and w₁ + w₂ + b &lt; 0. Add these to get <strong>w₁ + w₂ + 2b &lt; 0</strong>.</p>
+          <p>At (1, 0) and (0, 1), z must be 0 or more: w₁ + b ≥ 0 and w₂ + b ≥ 0. Add these to get <strong>w₁ + w₂ + 2b ≥ 0</strong>.</p>
+          <p>Both can’t be true, so one neuron can’t do XOR.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 8: RANDOM 8-POINT SEPARATOR ==================== -->
+    <section class="chapter" data-chapter="7" aria-labelledby="title-rand">
+      <div class="practice-card theme-cyan">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 8 of 9 &middot; Practice</span>
+            <h2 id="title-rand" class="card-title" tabindex="-1">Classify Eight Points</h2>
+            <p class="card-subtitle">Same neuron, but now the inputs can be decimals. Get all the orange diamonds <span class="c-cyan">shaded (ŷ = 1)</span> and none of the blue circles. There is always a line that works.</p>
+          </div>
+          <div class="header-actions">
+            <span id="rand-status" class="status-pill fail" role="status"></span>
+            <button type="button" class="btn btn-amber" id="rand-new">New Points</button>
+            <button type="button" class="btn btn-cyan" id="rand-reveal">Show Solution</button>
+            <button type="button" class="btn" id="rand-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="option-a-grid">
+          <div class="sidebar-panel">
+            <div class="tuning-section">
+              <div class="section-kicker">
+                <span>Parameters</span>
+                <span class="mono">steps of 0.1</span>
+              </div>
+              <div id="rand-controls"></div>
+            </div>
+
+            <div class="table-section">
+              <div class="section-kicker">
+                <span>Data table</span>
+                <span class="mono">updates live</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>x<sub>1</sub></th>
+                      <th>x<sub>2</sub></th>
+                      <th>y</th>
+                      <th class="col-z">z</th>
+                      <th>ŷ</th>
+                      <th class="col-status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rand-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-panel">
+            <div class="canvas-stage">
+              <div class="eq-overlay" id="rand-eq"></div>
+              <canvas id="rand-canvas" role="img"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-line"></span> Boundary (z = 0)</span>
+              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 9: WRAP-UP & REFLECTION ==================== -->
+    <section class="chapter" data-chapter="8" aria-labelledby="title-wrap">
+      <div class="practice-card theme-violet">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-eyebrow">Chapter 9 of 9 &middot; Wrap-up</span>
+            <h2 id="title-wrap" class="card-title" tabindex="-1">When One Line Isn’t Enough</h2>
+            <p class="card-subtitle">One perceptron draws one straight line. Here is how well that works on more realistic data.</p>
+          </div>
+          <div class="header-actions">
+            <span class="status-pill pass">LAB COMPLETE</span>
+          </div>
+        </div>
+
+        <div class="concept-grid data-grid">
+          <div class="concept-tile">
+            <div class="dp-head"><span class="concept-symbol c-emerald">One line works</span><span class="dp-count" id="dp1-count"></span></div>
+            <span class="concept-name">Iris flowers: setosa or versicolor?</span>
+            <div class="data-plot" id="dp1-plot"></div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-circle"></span> Setosa</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Versicolor</span>
+            </div>
+            <span class="concept-desc">Setosa petals are much smaller, so one line separates the two species. Data like this is called <strong>linearly separable</strong>.</span>
+          </div>
+          <div class="concept-tile">
+            <div class="dp-head"><span class="concept-symbol c-rose">One line fails</span><span class="dp-count" id="dp2-count"></span></div>
+            <span class="concept-name">3D prints: good or failed?</span>
+            <div class="data-plot" id="dp2-plot"></div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-circle"></span> Failed print</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Good print</span>
+              <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
+            </div>
+            <span class="concept-desc">Good prints need the right speed and temperature, and there are failures on all sides. Even the best line gets 23 of 72 prints wrong.</span>
+          </div>
+          <div class="concept-tile">
+            <div class="dp-head"><span class="concept-symbol c-violet">Four lines work</span><span class="dp-count" id="dp3-count"></span></div>
+            <span class="concept-name">Same 3D prints, two-layer network</span>
+            <div class="data-plot" id="dp3-plot"></div>
+            <div class="canvas-legend">
+              <span class="lg-item"><span class="lg-circle"></span> Failed print</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Good print</span>
+            </div>
+            <span class="concept-desc">Four neurons draw four lines. A fifth neuron (AND) outputs 1 where all four output 1, the same idea as Chapter 7.</span>
+          </div>
+        </div>
+        <p class="dp-source">Iris data: real measurements, Anderson and Fisher (1936). 3D-print data: simulated.</p>
+
+        <div class="act-section">
+          <h3 class="act-title">How Networks Learn: Step, Sigmoid, ReLU</h3>
+          <p class="card-subtitle">You set the weights by hand. A large network has billions of them, so a computer does it with <strong>gradient descent</strong>: change each weight a little to lower the error, then repeat. The slope tells it which way to go. Move z and compare the slopes.</p>
+          <div class="act-control" id="act-control"></div>
+          <div class="concept-grid data-grid">
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-rose">Step</span><span class="dp-count">1 if z ≥ 0, else 0</span></div>
+              <span class="concept-name">Good for: gates you set by hand</span>
+              <div class="data-plot" id="act-step"></div>
+              <div class="act-read"><span>output <strong id="act-step-out"></strong></span><span>slope <strong class="c-rose" id="act-step-slope"></strong></span></div>
+              <span class="concept-desc">Move z from −2 to −1.9 and the output stays 0. Training can’t tell whether that change helped.</span>
+            </div>
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-cyan">Sigmoid</span><span class="dp-count">1 / (1 + e<sup>−z</sup>)</span></div>
+              <span class="concept-name">Good for: a final yes/no output</span>
+              <div class="data-plot" id="act-sigmoid"></div>
+              <div class="act-read"><span>output <strong id="act-sigmoid-out"></strong></span><span>slope <strong class="c-cyan" id="act-sigmoid-slope"></strong></span></div>
+              <span class="concept-desc">Move z from −2 to −1.9 and the output goes from 0.12 to 0.13. Small, but it shows which way to go. The output can also be read as a probability.</span>
+            </div>
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-emerald">ReLU</span><span class="dp-count">max(0, z)</span></div>
+              <span class="concept-name">Good for: hidden layers</span>
+              <div class="data-plot" id="act-relu"></div>
+              <div class="act-read"><span>output <strong id="act-relu-out"></strong></span><span>slope <strong class="c-emerald" id="act-relu-slope"></strong></span></div>
+              <span class="concept-desc">The slope is 1 for any positive z, no matter how large. For negative z the slope is 0, so the neuron doesn’t learn from that input.</span>
+            </div>
+          </div>
+          <h3 class="act-title act-uses">What These Networks Can Do</h3>
+          <p class="card-subtitle">The weights here were found by training, not by hand. Switch the hidden layers between sigmoid and ReLU and compare the boundaries. Sigmoid gives smooth curves. ReLU gives straight pieces joined together.</p>
+          <div class="seg-toggle net-toggle" id="net-toggle" role="group" aria-label="Hidden layer function">
+            <button type="button" class="seg-btn track-cyan" data-act="logistic">Sigmoid</button>
+            <button type="button" class="seg-btn track-emerald" data-act="relu">ReLU</button>
+          </div>
+          <div class="concept-grid data-grid net-grid">
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-cyan">Ring</span><span class="dp-count" id="net-ring-count"></span></div>
+              <span class="net-size">one hidden layer, 8 neurons</span>
+              <div class="net-plot" id="net-ring"></div>
+              <span class="concept-desc">One group surrounds the other, like the 3D prints. The best single line gets 29 of 100 wrong.</span>
+            </div>
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-emerald">Two moons</span><span class="dp-count" id="net-moons-count"></span></div>
+              <span class="net-size">one hidden layer, 8 neurons</span>
+              <div class="net-plot" id="net-moons"></div>
+              <span class="concept-desc">The groups curve around each other. The best single line gets 8 of 100 wrong.</span>
+            </div>
+            <div class="concept-tile">
+              <div class="dp-head"><span class="concept-symbol c-violet">Spiral</span><span class="dp-count" id="net-spiral-count"></span></div>
+              <span class="net-size">two hidden layers, 16 neurons each</span>
+              <div class="net-plot" id="net-spiral"></div>
+              <span class="concept-desc">The hardest shape here, so this network is bigger. The best single line gets 32 of 100 wrong.</span>
+            </div>
+          </div>
+          <p class="dp-source">Simulated dots, 100 in each graph. The last layer is a sigmoid in every network, so its output can be read as a probability.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed bottom progress bar -->
+  <div class="bottom-bar" role="region" aria-label="Chapter Navigation">
+    <div class="bottom-inner">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="prog-label"></span>
+          <span id="prog-status"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button type="button" class="btn" id="btn-prev" disabled>← Previous</button>
+        <button type="button" class="btn btn-primary" id="btn-next" disabled>Next Chapter →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== Helpers ==================== */
+      const EPS = 1e-9;
+      const $ = (id) => document.getElementById(id);
+      const step = (z) => (z >= -EPS ? 1 : 0);
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const roundStep = (v, s) => Number((Math.round(v / s) * s).toFixed(4));
+      const clean = (n) => (Math.abs(n) < EPS ? 0 : n);
+      const fmt = (n, d = 2) => (clean(n) < 0 ? "−" : "") + Math.abs(n).toFixed(d);
+      // Pads with spaces so table numbers line up whether or not they have a minus sign
+      const cell = (n, d, width) => fmt(n, d).padStart(width, "\u00a0");
+      const signed = (n, d = 2) => (clean(n) < 0 ? "− " : "+ ") + Math.abs(n).toFixed(d);
+      const net = (p, x1, x2) => p.w1 * x1 + p.w2 * x2 + p.b;
+
+      const COLOR = {
+        cyan: "#3fe9ff", amber: "#ffc533", violet: "#cf90ff",
+        emerald: "#45ff83", rose: "#ff6f66", blue: "#4fb9ff", orange: "#ff9838"
+      };
+      const rgba = (hex, a) => {
+        const n = parseInt(hex.slice(1), 16);
+        return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+      };
+
+      // The four input pairs, in truth-table order, with a target for each
+      const gateRows = (targets) =>
+        [[0, 0], [0, 1], [1, 0], [1, 1]].map(([x1, x2], i) => ({ x1, x2, y: targets[i] }));
+
+      const badge = (ok) => `<span class="badge-row ${ok ? "badge-pass" : "badge-fail"}">${ok ? "PASS" : "FAIL"}</span>`;
+
+      function setStatus(id, pass, total) {
+        const el = $(`${id}-status`);
+        const solved = pass === total;
+        el.textContent = solved ? `${total} / ${total} SOLVED` : `${pass} / ${total} PASS`;
+        el.className = `status-pill ${solved ? "pass" : "fail"}`;
+        return solved;
+      }
+
+      /* ==================== Chapter navigation ==================== */
+      const TOTAL = 9;
+      const themes = ["cyan", "emerald", "cyan", "amber", "violet", "emerald", "violet", "cyan", "violet"];
+      // A chapter stays complete once solved, so revisiting it never re-locks later ones.
+      // Chapters 2 and 9 have nothing to solve.
+      const completed = Array.from({ length: TOTAL }, (_, i) => i === 1 || i === 8);
+      const drawers = {}; // chapter index -> function that redraws its graph
+      let current = 0;
+
+      const sections = Array.from(document.querySelectorAll(".chapter"));
+      const pills = Array.from(document.querySelectorAll(".ch-pill"));
+      const isUnlocked = (idx) => completed.slice(0, idx).every(Boolean);
+      const redraw = () => { if (drawers[current]) drawers[current](); };
+
+      function updateNav() {
+        sections.forEach((s, i) => s.classList.toggle("is-active", i === current));
+        pills.forEach((pill, i) => {
+          const unlocked = isUnlocked(i);
+          const active = i === current;
+          pill.className = "ch-pill" + (unlocked ? " unlocked" : "") + (active ? ` active ${themes[i]}` : "");
+          if (completed[i] && drawers[i]) pill.classList.add("done");
+          pill.disabled = !unlocked;
+          if (active) pill.setAttribute("aria-current", "step"); else pill.removeAttribute("aria-current");
+        });
+
+        const last = current === TOTAL - 1;
+        $("prog-fill").style.width = `${((current + 1) / TOTAL) * 100}%`;
+        $("prog-label").textContent = `Chapter ${current + 1} of ${TOTAL}`;
+        $("prog-status").textContent = last ? "Lab complete" : completed[current] ? "Ready to continue" : "Solve to unlock next";
+        $("btn-prev").disabled = current === 0;
+        $("btn-next").disabled = !completed[current];
+        $("btn-next").hidden = last;
+      }
+
+      // Call after every parameter change in a chapter
+      function report(idx, solved) {
+        if (solved) completed[idx] = true;
+        updateNav();
+        if (idx === current) redraw();
+      }
+
+      function goTo(idx) {
+        if (idx < 0 || idx >= TOTAL || !isUnlocked(idx)) return;
+        current = idx;
+        updateNav();
+        redraw();
+        window.scrollTo(0, 0);
+        sections[idx].querySelector(".card-title").focus({ preventScroll: true });
+      }
+
+      pills.forEach((p, i) => p.addEventListener("click", () => goTo(i)));
+      $("btn-prev").addEventListener("click", () => goTo(current - 1));
+      $("btn-next").addEventListener("click", () => goTo(current + 1));
+      window.addEventListener("resize", redraw);
+
+      /* ==================== Graphs ==================== */
+      // Part of a polygon where step(z) equals `side` (1 or 0)
+      function clipPoly(poly, p, side) {
+        const inside = (z) => step(z) === side;
+        const out = [];
+        poly.forEach((a, i) => {
+          const c = poly[(i + 1) % poly.length];
+          const za = net(p, a[0], a[1]), zc = net(p, c[0], c[1]);
+          if (inside(za)) out.push(a);
+          if (inside(za) !== inside(zc)) {
+            const t = za / (za - zc);
+            out.push([a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])]);
+          }
+        });
+        return out;
+      }
+
+      /* Draws one graph.
+         lines:   [{ p: {w1, w2, b}, color, dash }]
+         predict: (outputs of each line) => 0 or 1, the final output for that region
+         rows:    [{ x1, x2, y, yHat }]                                              */
+      function drawPlot(canvas, { lines, predict, rows, shade, center = 0.5, span = 2.1, coords = true, sideLabels = true, callout, traced }) {
+        const width = canvas.clientWidth, height = canvas.clientHeight;
+        if (!width || !height) return;
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Same scale on both axes, so slopes on screen are true slopes
+        const L = 36, T = 10, W = width - L - 10, H = height - T - 28;
+        const unit = Math.min(W, H) / span;
+        const xMin = center - W / unit / 2, xMax = center + W / unit / 2;
+        const yMin = center - H / unit / 2, yMax = center + H / unit / 2;
+        const X = (x) => L + (x - xMin) * unit;
+        const Y = (y) => T + (yMax - y) * unit;
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(L, T, W, H); ctx.clip();
+
+        // Shade every region whose final output is 1
+        const frame = [[xMin, yMin], [xMax, yMin], [xMax, yMax], [xMin, yMax]];
+        ctx.fillStyle = rgba(shade, 0.17);
+        ctx.beginPath();
+        for (let k = 0; k < 1 << lines.length; k++) {
+          const outs = lines.map((_, i) => (k >> i) & 1);
+          if (predict(outs) !== 1) continue;
+          const poly = lines.reduce((q, l, i) => clipPoly(q, l.p, outs[i]), frame);
+          if (poly.length < 3) continue;
+          poly.forEach((q, i) => (i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))));
+          ctx.closePath();
+        }
+        ctx.fill();
+
+        // Grid, with the two axes brighter
+        const ticks = (lo, hi) => {
+          const t = [];
+          for (let i = Math.ceil(lo * 2); i <= hi * 2; i++) t.push(i / 2);
+          return t;
+        };
+        const seg = (x0, y0, x1, y1) => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
+        const xt = ticks(xMin, xMax), yt = ticks(yMin, yMax);
+        const gridStyle = (v) => {
+          ctx.strokeStyle = v === 0 ? "rgba(160, 240, 178, 0.5)" : "rgba(96, 200, 124, 0.12)";
+          ctx.lineWidth = v === 0 ? 1.4 : 1;
+        };
+        xt.forEach((x) => { gridStyle(x); seg(X(x), T, X(x), T + H); });
+        yt.forEach((y) => { gridStyle(y); seg(L, Y(y), L + W, Y(y)); });
+
+        // Boundary lines (z = 0). With both weights at 0 there is no line to draw.
+        lines.forEach(({ p, color, dash }) => {
+          if (Math.abs(p.w1) < EPS && Math.abs(p.w2) < EPS) return;
+          ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.shadowColor = color; ctx.shadowBlur = 9; ctx.setLineDash(dash || []);
+          if (Math.abs(p.w2) >= Math.abs(p.w1)) {
+            const at = (x) => (-p.w1 * x - p.b) / p.w2;
+            seg(X(xMin), Y(at(xMin)), X(xMax), Y(at(xMax)));
+          } else {
+            const at = (y) => (-p.w2 * y - p.b) / p.w1;
+            seg(X(at(yMin)), Y(yMin), X(at(yMax)), Y(yMax));
+          }
+        });
+        ctx.setLineDash([]);
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Tick labels and axis names
+        ctx.fillStyle = "#a0d9ab";
+        ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+        const tick = (v) => (v < 0 ? "−" : "") + Math.abs(v);
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        xt.forEach((x) => { if (X(x) > L + 8 && X(x) < L + W - 8) ctx.fillText(tick(x), X(x), T + H + 8); });
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        yt.forEach((y) => ctx.fillText(tick(y), L - 6, Y(y)));
+        ctx.fillStyle = "#cdf7d4";
+        ctx.font = "italic 600 15px ui-monospace, Menlo, Consolas, monospace";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("x₁", L + W - 6, Y(0) - 5);
+        ctx.textAlign = "left"; ctx.textBaseline = "top";
+        ctx.fillText("x₂", X(0) + 7, T + 3);
+
+        // Name each side, in the nearest clear spot to the center of the graph
+        const card = canvas.parentElement.querySelector(".eq-overlay");
+        const box = canvas.getBoundingClientRect();
+        const cr = card && card.getBoundingClientRect();
+        const clearance = (px, py) => {
+          let d = Math.min(px - L - 20, L + W - px - 20, py - T, T + H - py, Math.abs(px - X(0)) - 12, Math.abs(py - Y(0)) + 8);
+          rows.forEach((r) => {
+            d = Math.min(d, Math.hypot(px - X(r.x1), py - Y(r.x2)) - 14);
+            if (coords) d = Math.min(d, Math.hypot((px - X(r.x1) - 40) / 1.6, py - Y(r.x2) - 16));
+          });
+          lines.forEach(({ p }) => {
+            const n = Math.hypot(p.w1, p.w2);
+            if (n > EPS) d = Math.min(d, (Math.abs(net(p, xMin + (px - L) / unit, yMax - (py - T) / unit)) / n) * unit - 8);
+          });
+          if (callout) d = Math.min(d, Math.max(Math.abs(px - X(1)) - 100, Math.abs(py - Y(1) + 28) - 10));
+          if (cr) d = Math.min(d, Math.max(cr.left - box.left - px, px - cr.right + box.left, cr.top - box.top - py, py - cr.bottom + box.top) - 16);
+          return d;
+        };
+        ctx.font = "700 14px ui-monospace, Menlo, Consolas, monospace";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        if (sideLabels) [0, 1].forEach((side) => {
+          let best = null, bestScore = -Infinity;
+          for (let px = L + 24; px < L + W - 20; px += 14) {
+            for (let py = T + 14; py < T + H - 8; py += 14) {
+              const x = xMin + (px - L) / unit, y = yMax - (py - T) / unit;
+              if (predict(lines.map((l) => step(net(l.p, x, y)))) !== side) continue;
+              const c = clearance(px, py);
+              if (c < 14) continue;
+              const score = Math.min(c, 30) * 6 - Math.hypot(px - X(center), py - Y(center));
+              if (score > bestScore) { bestScore = score; best = [px, py]; }
+            }
+          }
+          if (!best) return;
+          ctx.fillStyle = side ? shade : "#a0d9ab";
+          ctx.fillText(`ŷ = ${side}`, best[0], best[1]);
+        });
+
+        // Data points
+        rows.forEach((r, i) => {
+          const px = X(r.x1), py = Y(r.x2);
+          if (r.yHat !== r.y) {
+            ctx.strokeStyle = COLOR.rose; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(px, py, 15, 0, Math.PI * 2); ctx.stroke();
+          }
+          if (i === traced) {
+            ctx.strokeStyle = "#dcffe2"; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = r.y ? COLOR.orange : COLOR.blue;
+          ctx.strokeStyle = "#050d08"; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          if (r.y) {
+            ctx.moveTo(px, py - 10); ctx.lineTo(px + 10, py); ctx.lineTo(px, py + 10); ctx.lineTo(px - 10, py); ctx.closePath();
+          } else {
+            ctx.arc(px, py, 8, 0, Math.PI * 2);
+          }
+          ctx.fill(); ctx.stroke();
+          if (coords) {
+            ctx.fillStyle = "#c4f0cc";
+            ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+            ctx.textAlign = "left"; ctx.textBaseline = "top";
+            ctx.fillText(`(${r.x1}, ${r.x2})`, px + 18, py + 11);
+          }
+        });
+
+        if (callout) {
+          ctx.font = "600 12px ui-monospace, Menlo, Consolas, monospace";
+          const w = ctx.measureText(callout).width + 18, cx = X(1), cy = Y(1) - 34;
+          ctx.fillStyle = "#050d08"; ctx.strokeStyle = rgba(COLOR.orange, 0.7); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(clamp(cx - w / 2, L, L + W - w), cy - 12, w, 24, 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffedd5"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(callout, clamp(cx - w / 2, L, L + W - w) + w / 2, cy + 0.5);
+        }
+
+        const right = rows.filter((r) => r.yHat === r.y).length;
+        canvas.setAttribute("aria-label", `Graph of x1 against x2. ${right} of ${rows.length} points are classified correctly.`);
+      }
+
+      /* ==================== Controls ==================== */
+      // One row: label, slider, and - / + buttons. Returns a setter for the displayed value.
+      function addControl(host, { name, label = name, color, value, min, max, onChange }) {
+        const S = 0.1;
+        const row = document.createElement("div");
+        row.className = `control-row track-${color}`;
+        row.innerHTML = `
+          <span class="control-label c-${color}">${label}</span>
+          <input type="range" min="${min}" max="${max}" step="${S}" aria-label="${name}">
+          <div class="stepper">
+            <button type="button" class="step-btn" aria-label="Decrease ${name}">−</button>
+            <span class="step-val"></span>
+            <button type="button" class="step-btn" aria-label="Increase ${name}">+</button>
+          </div>`;
+        const range = row.querySelector("input");
+        const out = row.querySelector(".step-val");
+        const [minus, plus] = row.querySelectorAll("button");
+        const show = (v) => { range.value = v; out.textContent = fmt(v); };
+        const apply = (v) => { const next = roundStep(clamp(v, min, max), S); show(next); onChange(next); };
+        range.addEventListener("input", () => apply(parseFloat(range.value)));
+        minus.addEventListener("click", () => apply(parseFloat(range.value) - S));
+        plus.addEventListener("click", () => apply(parseFloat(range.value) + S));
+        show(value);
+        host.appendChild(row);
+        return show;
+      }
+
+      // A set of controls bound to a state object. Returns a function that loads new values.
+      function bindControls(state, defs, render) {
+        const setters = {};
+        defs.forEach((d) => {
+          setters[d.key] = addControl(d.host, { ...d, value: state[d.key], onChange: (v) => { state[d.key] = v; render(); } });
+        });
+        return (values) => {
+          Object.keys(values).forEach((k) => { state[k] = values[k]; setters[k](values[k]); });
+          render();
+        };
+      }
+
+      const neuronDefs = (host, color) => [
+        { host, color, key: "w1", name: "w₁", min: -3, max: 3 },
+        { host, color, key: "w2", name: "w₂", min: -3, max: 3 },
+        { host, color, key: "b", name: "b", min: -4, max: 3 }
+      ];
+
+      const neuronEq = (p, color) => {
+        const c = (t) => `<span class="c-${color}">${t}</span>`;
+        return `z = ${c(fmt(p.w1))}·x₁ ${c(signed(p.w2))}·x₂ ${c(signed(p.b))}`;
+      };
+
+      /* ==================== Chapter 1: bias only ==================== */
+      (function () {
+        const state = { w1: 1, w2: 1, b: -0.8 };
+        const rows = gateRows([0, 0, 0, 1]);
+        drawers[0] = () => drawPlot($("ch1-canvas"), {
+          lines: [{ p: state, color: COLOR.cyan }], predict: (o) => o[0],
+          rows, shade: COLOR.cyan, sideLabels: false, callout: "Separate this from the rest"
+        });
+        function render() {
+          rows.forEach((r) => { r.yHat = step(net(state, r.x1, r.x2)); });
+          const pass = rows.filter((r) => r.yHat === r.y).length;
+          report(0, setStatus("ch1", pass, 4));
+        }
+        const load = bindControls(state, [
+          { host: $("ch1-controls"), color: "cyan", key: "b", name: "Shift (b)", min: -3, max: 1 }
+        ], render);
+        $("ch1-reset").addEventListener("click", () => load({ b: -0.8 }));
+        render();
+      })();
+
+      /* ==================== Chapter 2: interactive schematic ==================== */
+      (function () {
+        const info = {
+          inputs: ["x₁, x₂", "cyan", "<strong>Inputs.</strong> The coordinates of a point. For now, each one is 0 or 1."],
+          weights: ["× w₁, × w₂", "cyan", "<strong>Weights.</strong> Each input is multiplied by its weight. The weights set the slope of the line and which side is shaded."],
+          bias: ["× b", "amber", "<strong>Bias.</strong> A constant added to the sum. It shifts the line without changing the slope."],
+          sum: ["Σ", "emerald", "<strong>Weighted sum.</strong> <strong>z = w₁·x₁ + w₂·x₂ + b</strong>. The line on the graph is where z = 0."],
+          step: ["step(z)", "violet", "<strong>Step function.</strong> Outputs 1 if z ≥ 0 and 0 if z &lt; 0."],
+          output: ["ŷ", "emerald", "<strong>Output.</strong> ŷ (“y-hat”) is the neuron’s prediction. The target is y."]
+        };
+        const svg = $("ch2-svg"), bar = $("ch2-info-bar"), tag = $("ch2-info-badge"), eq = $("ch2-z-eq");
+        const nodes = Array.from(svg.querySelectorAll(".ch2-node"));
+        let sumSeen = false;
+
+        function show(key) {
+          const [label, color, text] = info[key];
+          tag.textContent = label;
+          bar.className = `ch2-info-bar track-${color}`;
+          $("ch2-info-text").innerHTML = text;
+          svg.classList.add("has-focus");
+          nodes.forEach((n) => n.classList.toggle("is-active", n.dataset.ch2 === key));
+          eq.classList.toggle("is-lit", sumSeen || key === "sum");
+        }
+        nodes.forEach((n) => {
+          const key = n.dataset.ch2;
+          const pick = () => { if (key === "sum") sumSeen = true; show(key); };
+          n.setAttribute("role", "button");
+          n.addEventListener("mouseenter", () => show(key));
+          n.addEventListener("focus", () => show(key));
+          n.addEventListener("click", pick);
+          n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+        });
+        svg.addEventListener("mouseleave", () => {
+          if (svg.contains(document.activeElement)) return;
+          svg.classList.remove("has-focus");
+          nodes.forEach((n) => n.classList.remove("is-active"));
+          eq.classList.toggle("is-lit", sumSeen);
+        });
+      })();
+
+      /* ==================== Chapters 3-5 and 8: one neuron ==================== */
+      function singleNeuron({ id, chapter, color, start, solution, rows, plot = {}, inputDigits = 0 }) {
+        const state = { ...start };
+        const card = { rows, solution };
+        drawers[chapter] = () => drawPlot($(`${id}-canvas`), {
+          lines: [{ p: state, color: COLOR[color] }], predict: (o) => o[0],
+          rows: card.rows, shade: COLOR[color], ...plot
+        });
+        function render() {
+          let pass = 0;
+          $(`${id}-tbody`).innerHTML = card.rows.map((r) => {
+            const z = net(state, r.x1, r.x2);
+            r.yHat = step(z);
+            const ok = r.yHat === r.y;
+            if (ok) pass++;
+            return `<tr><td>${cell(r.x1, inputDigits, inputDigits && 4)}</td><td>${cell(r.x2, inputDigits, inputDigits && 4)}</td><td>${r.y}</td>
+              <td>${cell(z, 2, 6)}</td><td class="out">${r.yHat}</td><td>${badge(ok)}</td></tr>`;
+          }).join("");
+          $(`${id}-eq`).innerHTML = neuronEq(state, color);
+          report(chapter, setStatus(id, pass, card.rows.length));
+        }
+        card.load = bindControls(state, neuronDefs($(`${id}-controls`), color), render);
+        card.reset = () => card.load(start);
+        $(`${id}-reset`).addEventListener("click", card.reset);
+        $(`${id}-reveal`).addEventListener("click", () => card.load(card.solution));
+        render();
+        return card;
+      }
+
+      singleNeuron({
+        id: "and", chapter: 2, color: "cyan", rows: gateRows([0, 0, 0, 1]),
+        start: { w1: 0.5, w2: 1, b: -2 }, solution: { w1: 1, w2: 1, b: -1.5 }
+      });
+      singleNeuron({
+        id: "or", chapter: 3, color: "amber", rows: gateRows([0, 1, 1, 1]),
+        start: { w1: 0.5, w2: 0.5, b: 1 }, solution: { w1: 1, w2: 1, b: -0.5 }
+      });
+      singleNeuron({
+        id: "nand", chapter: 4, color: "violet", rows: gateRows([1, 1, 1, 0]),
+        start: { w1: 1, w2: 1, b: -1.5 }, solution: { w1: -1, w2: -1, b: 1.5 }
+      });
+
+      /* ==================== Network schematics (Chapters 6 and 7) ==================== */
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      function svgEl(parent, tag, attrs, text) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        if (text !== undefined) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      }
+
+      /* Builds a network diagram and returns update(state, values, matches).
+         nodes: { id: { x, y, kind: "input" | "neuron" | "output", label, color, bias, z } }
+         edges: [{ from, to, weight, name, t }]  (t = where the label sits along the wire) */
+      function buildSchematic(host, { id, height, title, columns, nodes, edges }) {
+        const svg = svgEl(host, "svg", { viewBox: `0 0 900 ${height}`, role: "img", "aria-label": title });
+        const defs = svgEl(svg, "defs", {});
+        const HALF = { input: 24, neuron: 86, output: 26 };
+        const wires = [], live = {};
+
+        columns.forEach(([x, text]) => svgEl(svg, "text", { x, y: 18, class: "net-col" }, text));
+
+        edges.forEach((e, i) => {
+          const a = nodes[e.from], c = nodes[e.to];
+          const color = COLOR[c.color || a.color];
+          const m = svgEl(defs, "marker", { id: `${id}-arrow-${i}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
+          svgEl(m, "path", { d: "M 0 1 L 10 5 L 0 9 z", fill: color });
+          const x0 = a.x + HALF[a.kind], x1 = c.x - HALF[c.kind] - 3;
+          const y0 = a.y, y1 = c.y + (e.dy || 0);
+          const g = svgEl(svg, "g", { class: "net-wire" });
+          svgEl(g, "line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke: color, "stroke-width": 2.2, "marker-end": `url(#${id}-arrow-${i})` });
+          wires.push({ e, g, x: x0 + (x1 - x0) * e.t, y: y0 + (y1 - y0) * e.t, color });
+        });
+
+        // Weight labels go on top of all wires
+        wires.forEach((w) => {
+          if (!w.e.weight) return;
+          svgEl(svg, "rect", { x: w.x - 47, y: w.y - 11, width: 94, height: 22, rx: 7, fill: "#030805", stroke: rgba(w.color, 0.5) });
+          w.text = svgEl(svg, "text", { x: w.x, y: w.y + 4, class: "net-weight", fill: w.color });
+        });
+
+        Object.entries(nodes).forEach(([key, n]) => {
+          const g = svgEl(svg, "g", {});
+          const color = n.kind === "input" ? "#c4f0cc" : COLOR[n.color];
+          if (n.kind === "neuron") {
+            svgEl(g, "rect", { x: n.x - 86, y: n.y - 38, width: 172, height: 76, rx: 14, fill: "#07150c", stroke: color, "stroke-width": 1.8 });
+            live[key] = {
+              title: svgEl(g, "text", { x: n.x, y: n.y - 16, class: "net-title" }),
+              bias: svgEl(g, "text", { x: n.x, y: n.y + 5, class: "net-small", fill: color }),
+              value: svgEl(g, "text", { x: n.x, y: n.y + 25, class: "net-small", fill: "#dcffe2" })
+            };
+          } else {
+            const ring = svgEl(g, "circle", { cx: n.x, cy: n.y, r: HALF[n.kind], fill: "#07150c", stroke: color, "stroke-width": 1.8 });
+            svgEl(g, "text", { x: n.x, y: n.y - 3, class: "net-small", fill: "#c4f0cc" }, n.label);
+            live[key] = { ring, value: svgEl(g, "text", { x: n.x, y: n.y + 15, class: "net-title" }) };
+          }
+        });
+
+        return function update(state, values, matches) {
+          wires.forEach((w) => {
+            w.g.classList.toggle("is-off", values[w.e.from] === 0);
+            if (w.text) w.text.textContent = `${w.e.name} = ${fmt(state[w.e.weight])}`;
+          });
+          Object.entries(nodes).forEach(([key, n]) => {
+            if (n.kind === "neuron") {
+              live[key].title.textContent = n.label + (matches[key] ? " ✓" : "");
+              live[key].bias.textContent = `${n.biasName} = ${fmt(state[n.bias])}`;
+              live[key].value.textContent = `${n.zName} = ${fmt(values[n.zName])} → ${n.outName} = ${values[key]}`;
+            } else {
+              live[key].value.textContent = values[key];
+              live[key].ring.setAttribute("fill", values[key] ? rgba(n.kind === "input" ? "#c4f0cc" : COLOR[n.color], 0.28) : "#07150c");
+            }
+          });
+        };
+      }
+
+      /* Shared logic for the two network chapters */
+      function networkCard({ id, chapter, rows, start, solution, panes, forward, lines, predict, matches, cells, equations, schematic, altNote }) {
+        const state = { ...start };
+        let traced = 1;
+
+        // Neuron tabs, one pane of sliders each
+        const host = $(`${id}-panes`), tabs = $(`${id}-tabs`);
+        const defs = [];
+        const select = (n) => panes.forEach((p, i) => {
+          p.pane.classList.toggle("is-active", i === n);
+          p.tab.setAttribute("aria-pressed", String(i === n));
+        });
+        panes.forEach((p, i) => {
+          p.tab = document.createElement("button");
+          p.tab.type = "button";
+          p.tab.className = `seg-btn track-${p.color}`;
+          p.tab.addEventListener("click", () => select(i));
+          tabs.appendChild(p.tab);
+          p.pane = document.createElement("div");
+          p.pane.className = "net-pane";
+          host.appendChild(p.pane);
+          p.params.forEach(([key, name]) => defs.push({ host: p.pane, color: p.color, key, name, min: -3, max: 3 }));
+        });
+        select(0);
+
+        // Buttons that choose which input pair the schematic follows
+        const traceBtns = rows.map((r, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seg-btn track-cyan";
+          btn.textContent = `(${r.x1}, ${r.x2})`;
+          btn.addEventListener("click", () => { traced = i; render(); });
+          $(`${id}-trace`).appendChild(btn);
+          return btn;
+        });
+
+        const updateSchematic = buildSchematic($(`${id}-schematic`), { id, ...schematic });
+
+        drawers[chapter] = () => drawPlot($(`${id}-canvas`), {
+          lines: lines(state), predict: (o) => predict(state, o), rows, shade: COLOR.emerald, traced
+        });
+
+        function render() {
+          const ok = matches(state);
+          let pass = 0;
+          $(`${id}-tbody`).innerHTML = rows.map((r, i) => {
+            const v = forward(state, r.x1, r.x2);
+            r.yHat = v.y;
+            const good = v.y === r.y;
+            if (good) pass++;
+            return `<tr${i === traced ? ' class="is-traced"' : ""}><td>${r.x1}</td><td>${r.x2}</td><td>${r.y}</td>
+              ${cells(v).map((c) => `<td>${c}</td>`).join("")}<td class="out">${v.y}</td><td>${badge(good)}</td></tr>`;
+          }).join("");
+          panes.forEach((p) => { p.tab.textContent = `${p.label} ${ok[p.id] ? "✓" : "○"}`; });
+          traceBtns.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === traced)));
+          $(`${id}-eq`).innerHTML = equations(state);
+          updateSchematic(state, forward(state, rows[traced].x1, rows[traced].x2), ok);
+          const solved = setStatus(id, pass, rows.length);
+          $(`${id}-note`).textContent = solved && !Object.values(ok).every(Boolean) ? altNote : "";
+          report(chapter, solved);
+        }
+
+        const load = bindControls(state, defs, render);
+        $(`${id}-reset`).addEventListener("click", () => load(start));
+        $(`${id}-reveal`).addEventListener("click", () => load(solution));
+        render();
+      }
+
+      const isGate = (p, targets) => gateRows(targets).every((r) => step(net(p, r.x1, r.x2)) === r.y);
+      const eqLine = (color, z, a, xa, c, xc, b) =>
+        `<span class="c-${color}">${z} = ${fmt(a)}·${xa} ${xc ? `${signed(c)}·${xc} ` : ""}${signed(b)}</span>`;
+
+      /* ==================== Chapter 6: OR then NOT ==================== */
+      (function () {
+        const n1 = (s) => ({ w1: s.w11, w2: s.w12, b: s.b1 });
+        const out = (s, h) => step(s.v * h + s.b2);
+        networkCard({
+          id: "seq", chapter: 5, rows: gateRows([1, 0, 0, 0]),
+          start: { w11: 1, w12: 1, b1: -0.5, v: 1, b2: -0.5 },
+          solution: { w11: 1, w12: 1, b1: -0.5, v: -1, b2: 0.5 },
+          panes: [
+            { id: "n1", label: "N₁ OR", color: "amber", params: [["w11", "w₁₁"], ["w12", "w₁₂"], ["b1", "b₁"]] },
+            { id: "n2", label: "N₂ NOT", color: "emerald", params: [["v", "v"], ["b2", "b₂"]] }
+          ],
+          forward(s, x1, x2) {
+            const z1 = net(n1(s), x1, x2), h1 = step(z1), z2 = s.v * h1 + s.b2, y = step(z2);
+            return { x1, x2, "z₁": z1, n1: h1, "z₂": z2, n2: y, y };
+          },
+          cells: (v) => [v.n1, cell(v["z₂"], 1, 4)],
+          lines: (s) => [{ p: n1(s), color: COLOR.amber }],
+          predict: (s, o) => out(s, o[0]),
+          matches: (s) => ({ n1: isGate(n1(s), [0, 1, 1, 1]), n2: out(s, 0) === 1 && out(s, 1) === 0 }),
+          equations: (s) => eqLine("amber", "z₁", s.w11, "x₁", s.w12, "x₂", s.b1) + eqLine("emerald", "z₂", s.v, "h₁", 0, "", s.b2),
+          altNote: "This works too, even though your neurons are not OR and NOT.",
+          schematic: {
+            height: 200, title: "Schematic: inputs x1 and x2 feed neuron N1, whose output h1 feeds neuron N2",
+            columns: [[44, "Inputs"], [345, "Neuron 1"], [645, "Neuron 2"], [846, "Output"]],
+            nodes: {
+              x1: { kind: "input", x: 44, y: 64, label: "x₁" },
+              x2: { kind: "input", x: 44, y: 156, label: "x₂" },
+              n1: { kind: "neuron", x: 345, y: 110, label: "N₁ · OR", color: "amber", bias: "b1", biasName: "b₁", zName: "z₁", outName: "h₁" },
+              n2: { kind: "neuron", x: 645, y: 110, label: "N₂ · NOT", color: "emerald", bias: "b2", biasName: "b₂", zName: "z₂", outName: "ŷ" },
+              y: { kind: "output", x: 846, y: 110, label: "ŷ", color: "emerald" }
+            },
+            edges: [
+              { from: "x1", to: "n1", weight: "w11", name: "w₁₁", t: 0.45, dy: -14 },
+              { from: "x2", to: "n1", weight: "w12", name: "w₁₂", t: 0.45, dy: 14 },
+              { from: "n1", to: "n2", weight: "v", name: "v", t: 0.48 },
+              { from: "n2", to: "y", t: 0.5 }
+            ]
+          }
+        });
+      })();
+
+      /* ==================== Chapter 7: XOR ==================== */
+      (function () {
+        const h1p = (s) => ({ w1: s.w11, w2: s.w12, b: s.b1 });
+        const h2p = (s) => ({ w1: s.w21, w2: s.w22, b: s.b2 });
+        const op = (s) => ({ w1: s.v1, w2: s.v2, b: s.bo });
+        networkCard({
+          id: "xor", chapter: 6, rows: gateRows([0, 1, 1, 0]),
+          start: { w11: 2, w12: 0.5, b1: -1, w21: -1, w22: 2, b2: -0.5, v1: 1, v2: -2, bo: 1 },
+          solution: { w11: 1, w12: 1, b1: -0.5, w21: -1, w22: -1, b2: 1.5, v1: 1, v2: 1, bo: -1.5 },
+          panes: [
+            { id: "h1", label: "H₁ OR", color: "amber", params: [["w11", "w₁₁"], ["w12", "w₁₂"], ["b1", "b₁"]] },
+            { id: "h2", label: "H₂ NAND", color: "violet", params: [["w21", "w₂₁"], ["w22", "w₂₂"], ["b2", "b₂"]] },
+            { id: "o", label: "O AND", color: "emerald", params: [["v1", "v₁"], ["v2", "v₂"], ["bo", "bₒ"]] }
+          ],
+          forward(s, x1, x2) {
+            const z1 = net(h1p(s), x1, x2), z2 = net(h2p(s), x1, x2);
+            const h1 = step(z1), h2 = step(z2), zo = net(op(s), h1, h2), y = step(zo);
+            return { x1, x2, "z₁": z1, "z₂": z2, h1, h2, "zₒ": zo, o: y, y };
+          },
+          cells: (v) => [v.h1, v.h2, cell(v["zₒ"], 1, 4)],
+          lines: (s) => [{ p: h1p(s), color: COLOR.amber }, { p: h2p(s), color: COLOR.violet, dash: [8, 6] }],
+          predict: (s, o) => step(net(op(s), o[0], o[1])),
+          matches: (s) => ({ h1: isGate(h1p(s), [0, 1, 1, 1]), h2: isGate(h2p(s), [1, 1, 1, 0]), o: isGate(op(s), [0, 0, 0, 1]) }),
+          equations: (s) => eqLine("amber", "z₁", s.w11, "x₁", s.w12, "x₂", s.b1) +
+            eqLine("violet", "z₂", s.w21, "x₁", s.w22, "x₂", s.b2) + eqLine("emerald", "zₒ", s.v1, "h₁", s.v2, "h₂", s.bo),
+          altNote: "This works too. XOR has more than one solution.",
+          schematic: {
+            height: 260, title: "Schematic: inputs x1 and x2 each feed hidden neurons H1 and H2, which both feed output neuron O",
+            columns: [[44, "Inputs"], [360, "Hidden layer"], [660, "Output layer"], [850, "Output"]],
+            nodes: {
+              x1: { kind: "input", x: 44, y: 78, label: "x₁" },
+              x2: { kind: "input", x: 44, y: 206, label: "x₂" },
+              h1: { kind: "neuron", x: 360, y: 78, label: "H₁ · OR", color: "amber", bias: "b1", biasName: "b₁", zName: "z₁", outName: "h₁" },
+              h2: { kind: "neuron", x: 360, y: 206, label: "H₂ · NAND", color: "violet", bias: "b2", biasName: "b₂", zName: "z₂", outName: "h₂" },
+              o: { kind: "neuron", x: 660, y: 142, label: "O · AND", color: "emerald", bias: "bo", biasName: "bₒ", zName: "zₒ", outName: "ŷ" },
+              y: { kind: "output", x: 850, y: 142, label: "ŷ", color: "emerald" }
+            },
+            edges: [
+              { from: "x1", to: "h1", weight: "w11", name: "w₁₁", t: 0.56, dy: -14 },
+              { from: "x2", to: "h1", weight: "w12", name: "w₁₂", t: 0.28, dy: 16 },
+              { from: "x1", to: "h2", weight: "w21", name: "w₂₁", t: 0.28, dy: -16 },
+              { from: "x2", to: "h2", weight: "w22", name: "w₂₂", t: 0.56, dy: 14 },
+              { from: "h1", to: "o", weight: "v1", name: "v₁", t: 0.46, dy: -14 },
+              { from: "h2", to: "o", weight: "v2", name: "v₂", t: 0.46, dy: 14 },
+              { from: "o", to: "y", t: 0.5 }
+            ]
+          }
+        });
+      })();
+
+      /* ==================== Chapter 8: random points ==================== */
+      const RAND_START = { w1: 0.5, w2: 0.5, b: -0.5 };
+
+      // Pick a hidden line, then keep random points that sit clearly on one side of it
+      function randomSet() {
+        for (let attempt = 0; attempt < 300; attempt++) {
+          const angle = Math.random() * Math.PI * 2;
+          const w1 = roundStep(Math.cos(angle) * 2, 0.1), w2 = roundStep(Math.sin(angle) * 2, 0.1);
+          const line = { w1, w2, b: roundStep(Math.random() * 2.2 - 1.1 - 0.7 * (w1 + w2), 0.1) };
+          const rows = [];
+          for (let tries = 0; rows.length < 8 && tries < 200; tries++) {
+            const x1 = roundStep(Math.random() * 2 - 0.3, 0.1), x2 = roundStep(Math.random() * 2 - 0.3, 0.1);
+            const z = net(line, x1, x2);
+            if (Math.abs(z) < 0.28 || rows.some((r) => Math.hypot(r.x1 - x1, r.x2 - x2) < 0.38)) continue;
+            rows.push({ x1, x2, y: step(z) });
+          }
+          const ones = rows.filter((r) => r.y).length;
+          const alreadyRight = rows.filter((r) => step(net(RAND_START, r.x1, r.x2)) === r.y).length;
+          const inRange = line.b >= -4 && line.b <= 3;
+          // Skip sets that are lopsided or that the starting line already (nearly) solves
+          if (rows.length === 8 && ones >= 3 && ones <= 5 && alreadyRight <= 6 && inRange) return { rows, solution: line };
+        }
+        return {
+          rows: [[0, 0.1, 0], [0.2, 0.6, 0], [0.5, 0, 0], [0.1, 1.2, 0], [1.2, 0.2, 1], [1.4, 0.8, 1], [1, 1.3, 1], [1.6, 1.4, 1]]
+            .map(([x1, x2, y]) => ({ x1, x2, y })),
+          solution: { w1: 1.6, w2: 0.4, b: -1.6 }
+        };
+      }
+
+      const rand = singleNeuron({
+        id: "rand", chapter: 7, color: "cyan", start: RAND_START, ...randomSet(),
+        inputDigits: 1, plot: { center: 0.7, span: 2.5, coords: false }
+      });
+      $("rand-new").addEventListener("click", () => { Object.assign(rand, randomSet()); rand.reset(); });
+
+      /* ==================== Chapter 9: real and simulated data ==================== */
+      (function () {
+        // Petal [length, width] in cm, 50 flowers per species (Anderson; Fisher, 1936)
+        const setosa = [[1.4,0.2],[1.4,0.2],[1.3,0.2],[1.5,0.2],[1.4,0.2],[1.7,0.4],[1.4,0.3],[1.5,0.2],[1.4,0.2],[1.5,0.1],[1.5,0.2],[1.6,0.2],[1.4,0.1],[1.1,0.1],[1.2,0.2],[1.5,0.4],[1.3,0.4],[1.4,0.3],[1.7,0.3],[1.5,0.3],[1.7,0.2],[1.5,0.4],[1.0,0.2],[1.7,0.5],[1.9,0.2],[1.6,0.2],[1.6,0.4],[1.5,0.2],[1.4,0.2],[1.6,0.2],[1.6,0.2],[1.5,0.4],[1.5,0.1],[1.4,0.2],[1.5,0.2],[1.2,0.2],[1.3,0.2],[1.4,0.1],[1.3,0.2],[1.5,0.2],[1.3,0.3],[1.3,0.3],[1.3,0.2],[1.6,0.6],[1.9,0.4],[1.4,0.3],[1.6,0.2],[1.4,0.2],[1.5,0.2],[1.4,0.2]];
+        const versicolor = [[4.7,1.4],[4.5,1.5],[4.9,1.5],[4.0,1.3],[4.6,1.5],[4.5,1.3],[4.7,1.6],[3.3,1.0],[4.6,1.3],[3.9,1.4],[3.5,1.0],[4.2,1.5],[4.0,1.0],[4.7,1.4],[3.6,1.3],[4.4,1.4],[4.5,1.5],[4.1,1.0],[4.5,1.5],[3.9,1.1],[4.8,1.8],[4.0,1.3],[4.9,1.5],[4.7,1.2],[4.3,1.3],[4.4,1.4],[4.8,1.4],[5.0,1.7],[4.5,1.5],[3.5,1.0],[3.8,1.1],[3.7,1.0],[3.9,1.2],[5.1,1.6],[4.5,1.5],[4.5,1.6],[4.7,1.5],[4.4,1.3],[4.1,1.3],[4.0,1.3],[4.4,1.2],[4.6,1.4],[4.0,1.2],[3.3,1.0],[4.2,1.3],[4.2,1.2],[4.2,1.3],[4.3,1.3],[3.0,1.1],[4.1,1.3]];
+        // Simulated 3D prints: [speed in mm/s, nozzle temperature in °C, 1 = good print]
+        const prints = [[65,233,0],[77,190,0],[39,232,0],[15,228,0],[79,205,0],[55,211,1],[95,227,0],[65,239,0],[32,185,0],[64,178,0],[18,208,0],[52,235,0],[65,208,1],[55,191,0],[16,188,0],[70,188,0],[45,175,0],[81,185,0],[56,230,0],[22,210,0],[20,200,0],[41,185,0],[80,200,0],[93,213,0],[63,216,1],[50,191,0],[47,181,0],[92,189,0],[69,195,0],[85,218,0],[26,230,0],[91,234,0],[61,184,0],[30,235,0],[18,232,0],[41,224,0],[17,183,0],[92,218,0],[49,209,1],[85,197,0],[43,209,1],[76,234,0],[15,224,0],[49,228,0],[16,216,0],[31,199,0],[91,204,0],[74,213,1],[42,201,1],[42,196,1],[68,216,1],[41,205,1],[36,210,1],[61,204,1],[52,202,1],[73,209,1],[60,211,1],[52,215,1],[38,194,1],[45,213,1],[36,206,1],[57,216,1],[48,202,1],[69,212,1],[74,219,1],[50,198,1],[46,197,1],[36,199,1],[55,206,1],[68,221,1],[56,201,1],[65,212,1]];
+
+        const label = (pts, y) => pts.map(([x1, x2]) => ({ x1, x2, y }));
+        const printRows = prints.map(([x1, x2, y]) => ({ x1, x2, y }));
+        const petals = { xName: "Petal length (cm)", yName: "Petal width (cm)" };
+        const printer = { x: [10, 100], y: [170, 245], xTicks: [20, 40, 60, 80, 100], yTicks: [180, 200, 220, 240], xName: "Print speed (mm/s)", yName: "Nozzle temperature (°C)", rows: printRows };
+
+        // Shades the region where every line outputs 1 (one neuron per line, then AND)
+        function dataPlot(id, { x, y, xTicks, yTicks, xName, yName, rows, lines, color, title }) {
+          const L = 52, T = 10, W = 300, H = 222;
+          const X = (v) => L + ((v - x[0]) / (x[1] - x[0])) * W;
+          const Y = (v) => T + ((y[1] - v) / (y[1] - y[0])) * H;
+          const svg = svgEl($(`${id}-plot`), "svg", { viewBox: "0 0 362 278", role: "img", "aria-label": title });
+          svgEl(svgEl(svg, "clipPath", { id: `${id}-clip` }), "rect", { x: L, y: T, width: W, height: H });
+          const grid = { stroke: "rgba(96, 200, 124, 0.16)" };
+          xTicks.forEach((v) => {
+            svgEl(svg, "line", { x1: X(v), y1: T, x2: X(v), y2: T + H, ...grid });
+            svgEl(svg, "text", { x: X(v), y: T + H + 17, class: "dp-tick" }, v);
+          });
+          yTicks.forEach((v) => {
+            svgEl(svg, "line", { x1: L, y1: Y(v), x2: L + W, y2: Y(v), ...grid });
+            svgEl(svg, "text", { x: L - 8, y: Y(v) + 4, class: "dp-tick dp-left" }, v);
+          });
+          svgEl(svg, "text", { x: L + W / 2, y: 272, class: "dp-axis" }, xName);
+          svgEl(svg, "text", { transform: `translate(13 ${T + H / 2}) rotate(-90)`, class: "dp-axis" }, yName);
+
+          const g = svgEl(svg, "g", { "clip-path": `url(#${id}-clip)` });
+          const frame = [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]];
+          const region = lines.reduce((q, p) => clipPoly(q, p, 1), frame);
+          svgEl(g, "polygon", { points: region.map((q) => `${X(q[0])},${Y(q[1])}`).join(" "), fill: rgba(COLOR[color], 0.18) });
+          lines.forEach((p) => {
+            const ends = p.w2 ? x.map((v) => [v, (-p.w1 * v - p.b) / p.w2]) : y.map((v) => [-p.b / p.w1, v]);
+            svgEl(g, "line", { x1: X(ends[0][0]), y1: Y(ends[0][1]), x2: X(ends[1][0]), y2: Y(ends[1][1]), stroke: COLOR[color], "stroke-width": 2.4 });
+          });
+
+          let wrong = 0;
+          rows.forEach((r) => {
+            const px = X(r.x1), py = Y(r.x2);
+            const yHat = lines.every((p) => step(net(p, r.x1, r.x2))) ? 1 : 0;
+            if (yHat !== r.y) { wrong++; svgEl(svg, "circle", { cx: px, cy: py, r: 8.5, fill: "none", stroke: COLOR.rose, "stroke-width": 1.8 }); }
+            const look = { fill: r.y ? COLOR.orange : COLOR.blue, "fill-opacity": 0.85, stroke: "#050d08", "stroke-width": 0.8 };
+            if (r.y) svgEl(svg, "path", { d: `M${px} ${py - 5.6}l5.6 5.6l-5.6 5.6l-5.6 -5.6z`, ...look });
+            else svgEl(svg, "circle", { cx: px, cy: py, r: 4.4, ...look });
+          });
+          $(`${id}-count`).textContent = `${wrong} of ${rows.length} wrong`;
+        }
+
+        dataPlot("dp1", {
+          ...petals, x: [0.5, 5.5], y: [0, 2], xTicks: [1, 2, 3, 4, 5], yTicks: [0, 0.5, 1, 1.5, 2], color: "emerald",
+          rows: [...label(setosa, 0), ...label(versicolor, 1)], lines: [{ w1: 1.294, w2: 0.824, b: -3.788 }],
+          title: "Petal length and width for setosa and versicolor irises, separated by one line"
+        });
+        dataPlot("dp2", {
+          ...printer, color: "rose", lines: [{ w1: -0.3947, w2: 1, b: -177.276 }],
+          title: "Good 3D prints sit in the middle of the graph with failed prints all around, so one line fails"
+        });
+        dataPlot("dp3", {
+          ...printer, color: "violet",
+          lines: [{ w1: 1, w2: 0, b: -34 }, { w1: -1, w2: 0, b: 76 }, { w1: -0.35, w2: 1, b: -179 }, { w1: 0.35, w2: -1, b: 199 }],
+          title: "The same 3D prints, with four lines boxing in the good ones"
+        });
+      })();
+
+      /* ==================== Chapter 9: activation functions ==================== */
+      (function () {
+        const sigmoid = (z) => 1 / (1 + Math.exp(-z));
+        // slope is null where the function has a jump or a corner
+        const acts = [
+          { id: "step", color: "rose", top: 1, f: step, slope: (z) => (z ? 0 : null), curve: [[-4, 0], [0, 0], [0, 1], [4, 1]] },
+          { id: "sigmoid", color: "cyan", top: 1, f: sigmoid, slope: (z) => sigmoid(z) * (1 - sigmoid(z)),
+            curve: Array.from({ length: 81 }, (_, i) => [i / 10 - 4, sigmoid(i / 10 - 4)]) },
+          { id: "relu", color: "emerald", top: 4, f: (z) => Math.max(0, z), slope: (z) => (z ? step(z) : null), curve: [[-4, 0], [0, 0], [4, 4]] }
+        ];
+        const L = 40, T = 10, W = 312, H = 180;
+        const X = (z) => L + ((z + 4) / 8) * W;
+
+        acts.forEach((a) => {
+          const Y = (v) => T + H - ((v / a.top + 0.15) / 1.3) * H;
+          const color = COLOR[a.color];
+          const svg = svgEl($(`act-${a.id}`), "svg", { viewBox: "0 0 362 232", role: "img", "aria-label": `Graph of the ${a.id} function against z` });
+          const line = (x1, y1, x2, y2, stroke) => svgEl(svg, "line", { x1, y1, x2, y2, stroke });
+          [-4, -2, 0, 2, 4].forEach((z) => {
+            line(X(z), T, X(z), T + H, rgba("#60c87c", z ? 0.16 : 0.45));
+            svgEl(svg, "text", { x: X(z), y: T + H + 17, class: "dp-tick" }, `${z}`.replace("-", "−"));
+          });
+          [0, a.top / 2, a.top].forEach((v) => {
+            line(L, Y(v), L + W, Y(v), rgba("#60c87c", v ? 0.16 : 0.45));
+            svgEl(svg, "text", { x: L - 8, y: Y(v) + 4, class: "dp-tick dp-left" }, v);
+          });
+          svgEl(svg, "text", { x: L + W / 2, y: 226, class: "dp-axis" }, "z");
+          svgEl(svg, "polyline", { points: a.curve.map(([z, v]) => `${X(z)},${Y(v)}`).join(" "), fill: "none", stroke: color, "stroke-width": 2.6, "stroke-linejoin": "round" });
+          const tangent = svgEl(svg, "line", { stroke: "#dcffe2", "stroke-width": 2, "stroke-dasharray": "5 4" });
+          const dot = svgEl(svg, "circle", { r: 6, fill: "#dcffe2", stroke: color, "stroke-width": 2.5 });
+
+          a.show = (z) => {
+            const v = a.f(z), m = a.slope(z);
+            dot.setAttribute("cx", X(z)); dot.setAttribute("cy", Y(v));
+            tangent.setAttribute("visibility", m === null ? "hidden" : "visible");
+            if (m !== null) {
+              // Tangent of fixed length on screen
+              const dx = X(1) - X(0), dy = (Y(1) - Y(0)) * m, k = 52 / Math.hypot(dx, dy);
+              const at = { x1: X(z) - dx * k, y1: Y(v) - dy * k, x2: X(z) + dx * k, y2: Y(v) + dy * k };
+              Object.entries(at).forEach(([name, val]) => tangent.setAttribute(name, val));
+            }
+            $(`act-${a.id}-out`).textContent = fmt(v);
+            $(`act-${a.id}-slope`).textContent = m === null ? "none" : fmt(m);
+          };
+        });
+
+        const update = (z) => acts.forEach((a) => a.show(clean(z)));
+        addControl($("act-control"), { name: "z", color: "amber", value: 1, min: -4, max: 4, onChange: update });
+        update(1);
+      })();
+
+      /* ==================== Chapter 9: trained networks ==================== */
+      (function () {
+        // pts: [x1, x2, group]. Each network is a list of layers: [weights (one row per neuron), biases].
+        // Trained in Python (scikit-learn, Adam). Inputs are doubled before the first layer.
+        const nets = {
+          ring: { pts: [[-0.15,0.66,0],[-0.62,0.36,0],[0.35,-0.85,0],[-0.61,-0.65,0],[0.63,-0.47,0],[-0.7,-0.23,0],[-0.49,0.76,0],[-0.72,-0.49,0],[-0.54,-0.58,0],[0.59,0.51,0],[0.9,-0.17,0],[-0.54,0.71,0],[0.11,-0.82,0],[0.16,-0.62,0],[0.6,-0.24,0],[0.68,-0.16,0],[-0.68,-0.15,0],[0.89,-0.07,0],[0.43,-0.73,0],[0.0,-0.75,0],[0.68,-0.32,0],[-0.64,0.6,0],[0.8,0.36,0],[-0.32,-0.87,0],[-0.44,-0.58,0],[-0.79,0.46,0],[-0.5,0.53,0],[-0.71,0.09,0],[0.61,-0.62,0],[0.18,-0.81,0],[-0.51,-0.79,0],[-0.46,-0.46,0],[-0.28,-0.56,0],[-0.95,0.07,0],[0.92,0.11,0],[0.46,0.82,0],[-0.27,0.86,0],[0.5,0.55,0],[0.01,-0.63,0],[0.62,0.61,0],[-0.04,0.82,0],[0.61,0.68,0],[-0.38,-0.7,0],[-0.24,-0.86,0],[0.15,0.88,0],[-0.92,-0.02,0],[0.82,-0.26,0],[0.45,-0.48,0],[0.31,-0.65,0],[0.13,-0.92,0],[0.83,-0.42,0],[-0.03,0.7,0],[-0.19,-0.66,0],[0.38,-0.62,0],[0.71,0.16,0],[-0.8,-0.23,0],[-0.46,0.43,0],[-0.31,-0.71,0],[0.86,0.02,0],[0.05,0.65,0],[-0.41,-0.03,1],[0.36,0.2,1],[-0.23,0.23,1],[0.17,0.33,1],[-0.38,-0.11,1],[-0.39,0.06,1],[0.07,-0.27,1],[-0.28,0.3,1],[0.37,-0.18,1],[-0.14,-0.11,1],[0.33,-0.12,1],[0.23,0.25,1],[-0.3,0.01,1],[0.29,-0.08,1],[0.04,0.25,1],[-0.19,-0.24,1],[-0.35,-0.2,1],[0.2,-0.09,1],[-0.13,-0.26,1],[0.05,-0.35,1],[-0.18,0.05,1],[0.12,0.22,1],[0.35,0.09,1],[-0.06,0.38,1],[-0.15,0.21,1],[-0.37,0.18,1],[-0.32,0.24,1],[-0.11,0.09,1],[0.18,0.1,1],[-0.27,-0.26,1],[-0.2,-0.01,1],[-0.03,-0.11,1],[-0.09,-0.29,1],[-0.16,-0.18,1],[0.02,0.1,1],[0.22,0.19,1],[-0.24,-0.17,1],[0.08,0.1,1],[-0.15,0.31,1],[-0.02,-0.26,1]],
+            logistic: [[[[-5.556,-0.181],[5.338,0.029],[-3.421,-4.838],[4.004,-4.028],[0.544,-5.924],[3.856,-2.955],[3.166,3.559],[1.124,-5.649]],[-5.103,-5.042,-4.922,5.091,5.036,-4.325,-3.891,-4.321]],[[[-7.547,-7.06,-8.685,7.455,7.763,-6.51,-6.707,-8.148]],[-4.585]]],
+            relu: [[[[-3.379,3.727],[0.885,0.986],[4.365,0.567],[1.006,1.14],[1.628,1.676],[2.25,3.739],[0.196,-4.193],[0.259,0.13]],[-0.875,2.756,-0.04,1.987,6.0,-0.304,0.582,0.74]],[[[-4.998,1.479,-4.606,1.91,2.764,-4.294,-3.712,0.296]],[0.167]]] },
+          moons: { pts: [[0.35,-0.11,0],[0.42,-0.05,0],[0.29,-0.01,0],[0.33,-0.02,0],[0.29,-0.02,0],[0.44,0.08,0],[0.33,0.04,0],[0.2,0.13,0],[0.24,0.22,0],[0.17,0.24,0],[0.29,0.19,0],[0.23,0.22,0],[0.17,0.32,0],[0.22,0.29,0],[0.11,0.41,0],[0.0,0.37,0],[-0.01,0.36,0],[0.04,0.45,0],[0.11,0.51,0],[0.0,0.44,0],[-0.12,0.47,0],[-0.27,0.56,0],[-0.22,0.42,0],[-0.25,0.53,0],[-0.19,0.46,0],[-0.27,0.48,0],[-0.39,0.49,0],[-0.37,0.39,0],[-0.35,0.38,0],[-0.44,0.4,0],[-0.53,0.41,0],[-0.48,0.36,0],[-0.57,0.5,0],[-0.63,0.39,0],[-0.59,0.34,0],[-0.63,0.31,0],[-0.64,0.33,0],[-0.76,0.38,0],[-0.74,0.25,0],[-0.81,0.21,0],[-0.79,0.22,0],[-0.74,0.1,0],[-0.84,0.21,0],[-0.83,0.13,0],[-0.76,0.09,0],[-0.83,0.03,0],[-0.77,0.05,0],[-0.91,-0.01,0],[-0.94,-0.02,0],[-0.84,-0.13,0],[-0.34,0.02,1],[-0.28,0.08,1],[-0.33,0.08,1],[-0.35,-0.03,1],[-0.34,-0.11,1],[-0.16,-0.08,1],[-0.3,-0.06,1],[-0.43,-0.14,1],[-0.24,-0.23,1],[-0.2,-0.32,1],[-0.2,-0.19,1],[-0.3,-0.35,1],[-0.16,-0.3,1],[-0.16,-0.31,1],[-0.09,-0.43,1],[-0.08,-0.45,1],[-0.15,-0.53,1],[0.05,-0.43,1],[0.14,-0.52,1],[0.04,-0.43,1],[0.09,-0.44,1],[0.15,-0.51,1],[0.05,-0.53,1],[0.31,-0.44,1],[0.33,-0.52,1],[0.28,-0.54,1],[0.35,-0.48,1],[0.39,-0.38,1],[0.36,-0.43,1],[0.37,-0.4,1],[0.46,-0.45,1],[0.52,-0.34,1],[0.55,-0.45,1],[0.52,-0.38,1],[0.57,-0.41,1],[0.65,-0.32,1],[0.64,-0.29,1],[0.8,-0.39,1],[0.81,-0.16,1],[0.72,-0.21,1],[0.7,-0.2,1],[0.78,-0.16,1],[0.76,-0.19,1],[0.8,-0.15,1],[0.81,-0.09,1],[0.79,-0.05,1],[0.89,-0.13,1],[0.88,-0.01,1],[0.81,-0.0,1],[0.82,0.07,1]],
+            logistic: [[[[-4.252,2.098],[-4.981,-5.351],[-0.59,1.191],[-4.3,2.137],[-4.477,2.37],[-6.815,3.723],[0.618,-1.829],[4.816,2.163]],[-5.138,0.01,0.032,-5.188,-5.377,8.252,-0.242,0.055]],[[[-5.019,9.581,-1.556,-5.15,-5.675,-12.236,3.953,-5.823]],[9.952]]],
+            relu: [[[[-2.233,-2.343],[4.929,-1.621],[-2.174,0.937],[-0.821,1.164],[-0.279,0.626],[-0.725,-0.278],[-4.311,0.56],[2.427,2.21]],[1.452,-3.807,-1.367,-0.646,1.465,0.529,-2.798,1.252]],[[[3.386,5.309,-2.523,-1.569,-1.095,0.601,-4.517,-2.512]],[0.044]]] },
+          spiral: { pts: [[0.04,0.08,0],[0.03,0.11,0],[0.0,0.16,0],[-0.06,0.17,0],[-0.04,0.15,0],[-0.1,0.16,0],[-0.15,0.14,0],[-0.2,0.14,0],[-0.21,0.1,0],[-0.23,0.08,0],[-0.27,-0.0,0],[-0.26,-0.02,0],[-0.33,-0.12,0],[-0.29,-0.15,0],[-0.24,-0.23,0],[-0.22,-0.27,0],[-0.2,-0.32,0],[-0.12,-0.37,0],[-0.05,-0.43,0],[0.01,-0.43,0],[0.11,-0.44,0],[0.22,-0.42,0],[0.26,-0.39,0],[0.36,-0.34,0],[0.45,-0.27,0],[0.51,-0.19,0],[0.53,-0.09,0],[0.56,-0.0,0],[0.55,0.1,0],[0.55,0.22,0],[0.56,0.36,0],[0.49,0.42,0],[0.41,0.52,0],[0.29,0.59,0],[0.18,0.64,0],[0.09,0.68,0],[-0.07,0.72,0],[-0.21,0.68,0],[-0.35,0.68,0],[-0.46,0.61,0],[-0.59,0.51,0],[-0.66,0.39,0],[-0.76,0.26,0],[-0.82,0.14,0],[-0.82,-0.06,0],[-0.82,-0.19,0],[-0.81,-0.31,0],[-0.77,-0.49,0],[-0.66,-0.63,0],[-0.56,-0.75,0],[-0.03,-0.13,1],[0.01,-0.12,1],[-0.04,-0.16,1],[0.07,-0.13,1],[0.08,-0.19,1],[0.11,-0.14,1],[0.16,-0.15,1],[0.18,-0.11,1],[0.22,-0.09,1],[0.27,-0.03,1],[0.28,-0.0,1],[0.26,0.07,1],[0.31,0.1,1],[0.24,0.15,1],[0.26,0.26,1],[0.24,0.3,1],[0.19,0.36,1],[0.1,0.36,1],[0.03,0.4,1],[-0.04,0.43,1],[-0.13,0.43,1],[-0.21,0.46,1],[-0.29,0.43,1],[-0.33,0.32,1],[-0.41,0.29,1],[-0.52,0.21,1],[-0.54,0.11,1],[-0.58,0.01,1],[-0.56,-0.1,1],[-0.57,-0.21,1],[-0.54,-0.31,1],[-0.51,-0.39,1],[-0.39,-0.5,1],[-0.28,-0.61,1],[-0.15,-0.67,1],[-0.06,-0.69,1],[0.09,-0.71,1],[0.18,-0.7,1],[0.29,-0.67,1],[0.45,-0.58,1],[0.57,-0.53,1],[0.67,-0.43,1],[0.75,-0.28,1],[0.79,-0.15,1],[0.82,0.01,1],[0.85,0.15,1],[0.81,0.33,1],[0.77,0.5,1],[0.66,0.61,1],[0.52,0.77,1]],
+            logistic: [[[[1.492,7.44],[-3.649,3.054],[-6.444,-0.217],[7.355,-5.601],[-3.37,2.648],[-0.25,-4.838],[7.344,-1.909],[0.199,7.294],[-3.954,-6.522],[-1.428,-0.514],[-1.53,1.133],[6.191,3.686],[-6.169,0.785],[-3.487,4.932],[-2.25,-6.545],[3.809,-7.532]],[7.401,5.776,-8.257,-0.406,5.32,2.945,-5.071,-3.499,-4.102,2.117,2.911,-11.052,-4.875,2.196,6.311,-0.323]],[[[-3.923,-1.521,2.685,0.663,-0.989,-1.909,-0.016,4.536,1.623,0.451,-0.254,0.502,4.711,0.505,-0.33,-0.923],[0.811,1.347,4.864,2.085,1.174,-2.75,1.011,1.899,1.12,0.322,0.145,-3.496,2.285,-3.479,-3.124,1.36],[-2.063,-1.188,1.565,1.833,-1.111,-1.184,-1.933,2.717,-1.158,-0.147,-0.312,1.933,5.041,0.969,2.021,2.019],[0.812,1.145,4.5,1.987,1.098,-2.653,0.953,1.841,1.246,0.345,0.111,-3.067,2.084,-3.189,-2.967,1.335],[-0.22,-0.41,-0.504,0.61,-0.399,0.169,-0.159,-0.081,0.146,-0.238,-0.224,0.584,0.722,0.21,0.239,0.686],[-0.082,-1.645,-2.795,-0.744,-1.553,0.66,1.521,-0.712,1.839,-1.057,-0.749,2.785,2.896,0.806,-0.427,-0.484],[-0.725,-0.34,-4.405,-2.136,-0.331,2.647,-1.243,-2.007,-1.537,-0.495,0.261,2.125,-2.026,3.026,3.063,-1.272],[2.108,1.717,0.875,-2.876,1.266,0.705,3.119,-2.902,2.891,0.483,0.676,-2.439,1.854,-1.3,-1.783,-2.923],[-0.816,-0.676,-0.412,2.437,-0.62,-0.16,-0.882,0.224,-1.992,-0.446,-0.41,1.174,-0.565,0.333,0.468,1.931],[0.219,-0.485,-2.015,-0.562,-0.468,1.178,-0.633,-0.739,-0.418,-0.136,-0.11,1.165,-0.751,1.221,1.495,-0.248],[4.07,0.877,-3.038,1.566,0.121,1.893,0.258,-4.19,-2.379,-0.834,0.154,-1.822,-3.928,0.523,-1.019,1.033],[-1.911,-1.198,-0.757,2.518,-1.039,-1.045,-2.402,2.51,-2.611,-0.441,-0.384,2.01,-1.962,0.955,1.81,2.729],[-1.12,-0.975,-0.477,2.748,-0.828,-0.22,-1.373,0.329,-2.195,-0.447,-0.429,1.522,-0.616,0.76,0.495,2.135],[1.707,1.369,0.643,-3.058,1.094,0.473,2.349,-1.206,2.67,0.487,0.546,-2.18,1.027,-1.238,-0.905,-2.57],[1.59,1.26,0.613,-2.946,1.054,0.503,2.106,-0.995,2.538,0.487,0.506,-1.997,0.972,-1.123,-0.825,-2.466],[0.015,-0.745,-3.007,-1.282,-0.692,1.832,-1.085,-1.339,-0.773,-0.073,-0.136,1.213,-1.544,1.902,2.199,-0.71]],[4.627,-1.101,0.614,-1.075,-0.161,1.776,-0.569,-0.755,-0.393,0.051,-2.587,0.31,-0.106,-0.46,-0.441,0.386]],[[[10.359,-8.991,6.692,-7.772,1.394,5.817,7.32,-8.081,3.915,2.731,-10.153,6.726,4.684,-6.682,-6.185,4.132]],[-0.771]]],
+            relu: [[[[-0.617,-2.016],[0.351,2.032],[2.297,0.749],[-0.494,1.889],[-0.445,2.119],[-1.667,2.386],[-0.384,-0.498],[1.982,-1.026],[1.195,-2.164],[-2.12,0.895],[1.188,-2.127],[1.241,1.859],[0.454,-0.476],[2.43,-0.477],[-2.462,-1.805],[-1.108,0.964]],[-0.694,0.549,-2.676,1.575,-0.443,0.546,2.043,-0.463,-2.193,-0.449,0.245,-1.586,1.913,0.791,-1.915,-1.256]],[[[-0.113,0.066,-2.439,-0.965,-1.252,0.854,0.906,0.88,-1.689,-1.329,-0.91,1.185,1.215,0.096,-1.939,-0.148],[0.575,0.393,-0.216,-0.267,0.607,0.289,-0.474,-0.198,0.143,0.923,0.462,0.61,-1.155,-0.347,1.54,0.844],[-0.117,0.951,-2.645,-0.824,0.645,0.082,-0.912,1.172,-1.132,1.568,0.9,1.654,-0.332,1.501,1.36,0.917],[0.962,0.534,-0.241,-0.2,0.831,0.548,-0.616,0.007,-0.0,0.778,0.449,0.404,-1.398,-0.578,1.837,0.758],[0.512,0.411,-2.051,-0.859,-0.738,0.542,0.564,0.83,-1.336,-0.766,-0.218,1.362,0.697,-0.274,-1.121,0.251],[-0.0,-0.0,0.0,0.0,0.0,0.0,-0.0,0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0],[-0.039,1.111,1.556,0.593,1.153,0.98,-0.823,-0.652,-0.0,0.121,-0.014,-1.468,-0.726,-0.258,-0.454,-0.571],[-0.973,-0.626,2.258,1.661,0.947,-1.023,0.173,-0.92,1.643,0.608,0.861,-1.776,-0.419,0.549,1.058,-0.785],[0.0,0.12,-0.0,-0.074,0.019,-0.006,-0.062,0.062,0.053,-0.0,-0.054,-0.0,-0.047,0.03,0.0,0.0],[0.87,0.548,-0.233,-0.118,0.646,0.403,-0.725,-0.232,-0.0,0.792,0.408,0.238,-1.065,-0.436,1.72,0.909],[0.848,0.586,-1.017,0.048,0.698,0.439,-0.809,-0.112,-0.01,0.388,0.334,0.083,-0.932,-0.425,1.359,0.954],[-0.879,-1.616,2.177,1.006,-0.293,-1.779,0.121,-0.674,1.739,0.052,0.735,-0.294,0.421,0.554,1.204,-0.04],[0.263,-0.306,-1.08,0.327,-0.852,1.624,0.969,-1.508,0.003,-1.544,-1.185,1.121,0.78,-2.327,-1.804,0.936],[-0.892,-0.792,2.766,1.728,0.855,-1.21,-0.111,-1.297,1.67,0.445,0.847,-1.597,-0.115,0.333,0.834,-0.596],[-0.355,-0.329,1.73,0.878,0.248,-0.578,-0.175,-0.154,0.971,0.592,0.113,-1.081,0.01,0.464,0.788,-0.535],[-0.827,-0.733,2.28,1.522,0.736,-0.727,-0.269,-0.853,1.427,0.657,0.894,-1.546,-0.314,0.55,0.938,-0.727]],[0.396,-0.836,-0.638,-1.171,0.373,-0.423,-0.125,-0.215,-0.445,-1.155,-0.374,-0.373,0.531,0.084,0.339,0.285]],[[[-2.631,-1.984,-2.736,-2.426,-1.957,0.0,2.385,2.783,-0.042,-2.034,-1.989,2.963,-3.058,2.836,1.545,2.786]],[-0.284]]] }
+        };
+        const hidden = { logistic: (z) => 1 / (1 + Math.exp(-z)), relu: (z) => Math.max(0, z) };
+
+        // z of the output neuron: 0 or more means group 1
+        function output(layers, act, x1, x2) {
+          let a = [2 * x1, 2 * x2];
+          layers.forEach(([w, b], n) => {
+            a = b.map((bias, i) => {
+              let z = bias;
+              for (let k = 0; k < a.length; k++) z += w[i][k] * a[k];
+              return n < layers.length - 1 ? hidden[act](z) : z;
+            });
+          });
+          return a[0];
+        }
+
+        // Picture of the two regions, with a bright line where they meet
+        const SIZE = 260, R = 1.1;
+        function regionImage(layers, act) {
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = SIZE;
+          const ctx = cv.getContext("2d"), img = ctx.createImageData(SIZE, SIZE);
+          const side = new Uint8Array(SIZE * SIZE);
+          for (let j = 0; j < SIZE; j++) for (let i = 0; i < SIZE; i++) {
+            side[j * SIZE + i] = output(layers, act, ((i + 0.5) / SIZE * 2 - 1) * R, (1 - (j + 0.5) / SIZE * 2) * R) >= 0 ? 1 : 0;
+          }
+          for (let j = 0; j < SIZE; j++) for (let i = 0; i < SIZE; i++) {
+            const p = j * SIZE + i, v = side[p];
+            const edge = (i + 1 < SIZE && side[p + 1] !== v) || (j + 1 < SIZE && side[p + SIZE] !== v);
+            img.data.set(edge ? [220, 255, 226, 255] : v ? [255, 152, 56, 62] : [79, 185, 255, 38], p * 4);
+          }
+          ctx.putImageData(img, 0, 0);
+          return cv.toDataURL();
+        }
+
+        const X = (v) => ((v / R + 1) / 2) * 300, Y = (v) => ((1 - v / R) / 2) * 300;
+        const images = {}, pictures = {};
+        Object.entries(nets).forEach(([key, net]) => {
+          const svg = svgEl($(`net-${key}`), "svg", { viewBox: "0 0 300 300", role: "img" });
+          pictures[key] = { svg, image: svgEl(svg, "image", { width: 300, height: 300 }) };
+          net.pts.forEach(([x1, x2, y]) => {
+            const px = X(x1), py = Y(x2);
+            const look = { fill: y ? COLOR.orange : COLOR.blue, stroke: "#050d08", "stroke-width": 0.8 };
+            if (y) svgEl(svg, "path", { d: `M${px} ${py - 5}l5 5l-5 5l-5 -5z`, ...look });
+            else svgEl(svg, "circle", { cx: px, cy: py, r: 4, ...look });
+          });
+        });
+
+        const buttons = Array.from($("net-toggle").children);
+        function show(act) {
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.act === act)));
+          Object.entries(nets).forEach(([key, net]) => {
+            const id = key + act;
+            images[id] = images[id] || regionImage(net[act], act);
+            pictures[key].image.setAttribute("href", images[id]);
+            const wrong = net.pts.filter(([x1, x2, y]) => step(output(net[act], act, x1, x2)) !== y).length;
+            $(`net-${key}-count`).textContent = `${wrong} of ${net.pts.length} wrong`;
+            pictures[key].svg.setAttribute("aria-label", `${key} pattern: the network separates the two groups with ${wrong} mistakes`);
+          });
+        }
+        buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.act)));
+        show("logistic");
+      })();
+
+      updateNav();
+      redraw();
+    })();
+  </script>
+</body>
+</html>
