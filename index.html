@@ -1270,7 +1270,7 @@
                   <text x="55" y="14">Inputs</text>
                   <text x="172" y="14">Weights and bias</text>
                   <text x="311" y="14">Sum</text>
-                  <text x="481" y="14">A step function as the<tspan x="481" y="30">activation function</tspan></text>
+                  <text x="481" y="14">Activation function</tspan></text>
                   <text x="625" y="14">Output</text>
                 </g>
 
@@ -1349,17 +1349,17 @@
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Input</span>
               <span class="ch2-summary-eq c-cyan">x₁, x₂ &isin; {0, 1}</span>
-              <span class="ch2-summary-desc">Two inputs, 0 or 1. You choose w₁, w₂, and b.</span>
+              <span class="ch2-summary-desc">Change the value of w₁, w₂, and b to train the neuron.</span>
             </div>
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Output</span>
               <span class="ch2-summary-eq c-violet">ŷ = 1 if z &ge; 0, else 0</span>
-              <span class="ch2-summary-desc">1 on the shaded side, 0 on the other side.</span>
+              <span class="ch2-summary-desc">Here, a step function as the activation function.</span>
             </div>
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Check</span>
               <span class="ch2-summary-eq c-emerald">ŷ = y &rarr; PASS</span>
-              <span class="ch2-summary-desc">The prediction should match the target in all 4 rows.</span>
+              <span class="ch2-summary-desc">Fine tuned prediction can match ŷ to y.</span>
             </div>
           </div>
         </div>
@@ -1373,7 +1373,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 3 of 9 &middot; Single neuron</span>
             <h2 id="title-and" class="card-title" tabindex="-1">AND Gate</h2>
-            <p class="card-subtitle">For an AND gate, y = 1 only when both inputs are 1. (You already saw this in Chapter 1.) Now you can also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
+            <p class="card-subtitle">For an AND gate, y = 1 only when both inputs are 1. Tune w₁, w₂, and b so only the orange diamond is in the <span class="c-cyan">shaded</span> zone.</p>
           </div>
           <div class="header-actions">
             <span id="and-status" class="status-pill fail" role="status"></span>
@@ -2208,8 +2208,8 @@
           weights: ["× w₁, × w₂", "cyan", "<strong>Weights.</strong> Each input is multiplied by its weight. The weights set the slope of the line and which side is shaded."],
           bias: ["× b", "amber", "<strong>Bias.</strong> A constant added to the sum. It shifts the line without changing the slope."],
           sum: ["Σ", "emerald", "<strong>Weighted sum.</strong> <strong>z = w₁·x₁ + w₂·x₂ + b</strong>. The line on the graph is where z = 0."],
-          step: ["step(z)", "violet", "<strong>Step function.</strong> Outputs 1 if z ≥ 0 and 0 if z &lt; 0."],
-          output: ["ŷ", "emerald", "<strong>Output.</strong> ŷ (“y-hat”) is the neuron’s prediction. The target is y."]
+          step: ["step(z)", "violet", "<strong>Step function</strong> Output = 1 if z ≥ 0; Output = 0 if z &lt; 0."],
+          output: ["ŷ", "emerald", "<strong>Output</strong> ŷ (“y-hat”) is the neuron’s prediction."]
         };
         const svg = $("ch2-svg"), bar = $("ch2-info-bar"), tag = $("ch2-info-badge"), eq = $("ch2-z-eq");
         const nodes = Array.from(svg.querySelectorAll(".ch2-node"));
