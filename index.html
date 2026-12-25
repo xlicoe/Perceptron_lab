@@ -1117,7 +1117,7 @@
             <div class="table-section">
               <div class="section-kicker">
                 <span>How the two groups are defined</span>
-                <span class="mono">When we have two binary inputs (x₁, x₂) and one binary <span class="c-cyan">actual target y</span>, there are 4 possible combinations.</span>
+                <span class="mono">When we have two binary inputs (x₁, x₂) and one binary outcome (<span class="c-cyan">y</span>), there are 4 possible combinations.</span>
               </div>
               <svg viewBox="0 0 340 168" width="100%" style="display:block;border-radius:14px;background:rgba(2, 8, 4,0.58);border:1px solid rgba(96, 200, 124,0.14);margin-bottom:0.1rem;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram mapping four input pairs (x1, x2) to two outcome groups">
                 <!-- Header Labels -->
@@ -1198,7 +1198,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 2 of 9 &middot; A function that can adapt</span>
             <h2 id="title-ch2" class="card-title" tabindex="-1">The Perceptron</h2>
-            <p class="card-subtitle">The line in Chapter 1 came from a <strong>perceptron</strong>, a simplest form of a neuron network. Hover over or tap each block to check out each components.</p>
+            <p class="card-subtitle">In Chapter 1, you just trained your very first <strong>perceptron</strong>, a digital neuron that can learn. Hover over or tap each components to check out the details.</p>
           </div>
         </div>
 
@@ -1225,7 +1225,7 @@
                     <tr><td>1</td><td>1</td><td style="color:#ff9838;font-weight:700;">1</td></tr>
                   </tbody>
                 </table>
-                <p class="ch2-truth-note">A <strong>truth table</strong> lists the actual target y for each input pair.</p>
+                <p class="ch2-truth-note">A <strong>truth table</strong> lists the outcome (actual target, y) for each input pair.</p>
               </div>
 
               <div class="ch2-scroll">
@@ -1393,8 +1393,8 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line"></span> Boundary line</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1458,8 +1458,8 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line amber"></span> Boundary (z = 0)</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1472,9 +1472,9 @@
       <div class="practice-card theme-violet">
         <div class="card-header">
           <div class="card-title-group">
-            <span class="card-eyebrow">Chapter 5 of 9 &middot; Negative weights</span>
+            <span class="card-eyebrow">Chapter 5 of 9 &middot; Single neuron</span>
             <h2 id="title-nand" class="card-title" tabindex="-1">NAND Gate</h2>
-            <p class="card-subtitle">NAND is the opposite of AND: it outputs 0 only when both inputs are 1. The line is already in a good spot, but the wrong side is <span class="c-violet">shaded (ŷ = 1)</span>. Try negative weights.</p>
+            <p class="card-subtitle">NAND is "not AND": it outputs 0 only when both inputs are 1. The wrong side is now <span class="c-violet">shaded</span>. Try negative weights to fix that.</p>
           </div>
           <div class="header-actions">
             <span id="nand-status" class="status-pill fail" role="status"></span>
@@ -1523,8 +1523,8 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line" style="border-color:var(--violet)"></span> Boundary (z = 0)</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1594,8 +1594,8 @@
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line amber"></span> N₁ boundary</span>
               <span class="lg-item"><span class="lg-region"></span> Shaded area</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1675,8 +1675,8 @@
               <span class="lg-item"><span class="lg-line amber"></span> H₁ boundary</span>
               <span class="lg-item"><span class="lg-line violet-dash"></span> H₂ boundary</span>
               <span class="lg-item"><span class="lg-region"></span> Shaded area</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
@@ -1754,8 +1754,8 @@
             </div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-line"></span> Boundary line</span>
-              <span class="lg-item"><span class="lg-circle"></span> Target 0</span>
-              <span class="lg-item"><span class="lg-diamond"></span> Target 1</span>
+              <span class="lg-item"><span class="lg-circle"></span> Group A</span>
+              <span class="lg-item"><span class="lg-diamond"></span> Group B</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
           </div>
