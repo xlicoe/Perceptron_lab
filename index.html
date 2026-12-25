@@ -709,6 +709,30 @@
       gap: 0.5rem;
     }
 
+    /* Chapters 3-8: truth table card beside the perceptron's prediction card, with rows lined up */
+    .gate-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 0.6rem;
+    }
+    .gate-cards.is-wide { grid-template-columns: minmax(0, 0.46fr) minmax(0, 1fr); }
+    .gate-card {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0.3rem;
+      padding: 0.75rem 0.5rem 0.35rem;
+      background-color: rgba(2, 8, 4, 0.55);
+      border: 1px solid var(--divider);
+    }
+    .gate-title { font: 400 1.22rem/1.15 var(--font-crt); color: var(--ink); text-align: center; }
+    .gate-goal { display: block; font: 600 0.72rem/1.6 var(--font-mono); color: var(--muted); }
+    .gate-card table.data-table th { height: 3rem; padding: 0.3rem 0; white-space: normal; vertical-align: bottom; line-height: 1.3; letter-spacing: 0; }
+    .gate-card table.data-table td { height: 2.5rem; padding: 0; line-height: 1; }
+    .gate-card table.data-table { align-self: start; }
+    .gate-card .sym { white-space: nowrap; color: var(--ink); }
+
     .table-scroll {
       width: 100%;
       overflow-x: auto;
@@ -742,8 +766,6 @@
       color: #cdf7d4;
     }
 
-    table.data-table .col-z { width: 23%; }
-    table.data-table .col-status { width: 22%; }
     table.data-table td.out { font-weight: 700; }
     table.data-table tr.is-traced td { background-color: rgba(96, 200, 124, 0.12); }
     table.data-table tbody tr:last-child td { border-bottom: none; }
@@ -975,6 +997,13 @@
       .chapter-dots { display: none; }
     }
 
+    @media (max-width: 1180px) and (min-width: 981px), (max-width: 560px) {
+      .gate-cards { column-gap: 0.4rem; }
+      .gate-card { padding-left: 0.25rem; padding-right: 0.25rem; }
+      .gate-card table.data-table th { font-size: 0.64rem; }
+      .gate-card .badge-row { padding-left: 0.3rem; padding-right: 0.3rem; }
+    }
+
     @media (max-width: 560px) {
       .brand > * { white-space: nowrap; }
       .brand > :last-child { display: none; }
@@ -1095,7 +1124,7 @@
         <div class="card-header">
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 1 of 9 &middot; Warm up</span>
-            <h2 id="title-ch1" class="card-title" tabindex="-1">Linear separation of Two Groups</h2>
+            <h2 id="title-ch1" class="card-title" tabindex="-1">Linear Separation of Two Groups</h2>
             <p class="card-subtitle">Slide the line until only the orange diamond is in the <span class="c-cyan">shaded</span> zone.</p>
           </div>
           <div class="header-actions">
@@ -1198,7 +1227,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 2 of 9 &middot; A function that can adapt</span>
             <h2 id="title-ch2" class="card-title" tabindex="-1">The Perceptron</h2>
-            <p class="card-subtitle">In Chapter 1, you just trained your very first <strong>perceptron</strong>, a digital neuron that can learn. Hover over or tap each components to check out the details.</p>
+            <p class="card-subtitle">In Chapter 1, you just trained your very first <strong>perceptron</strong>, a digital neuron that can learn. Hover over or tap each component to check out the details.</p>
           </div>
         </div>
 
@@ -1241,7 +1270,7 @@
                   <text x="55" y="14">Inputs</text>
                   <text x="172" y="14">Weights and bias</text>
                   <text x="311" y="14">Sum</text>
-                  <text x="481" y="14">A Step function as the Activation function</text>
+                  <text x="481" y="14">A step function as the<tspan x="481" y="30">activation function</tspan></text>
                   <text x="625" y="14">Output</text>
                 </g>
 
@@ -1344,7 +1373,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 3 of 9 &middot; Single neuron</span>
             <h2 id="title-and" class="card-title" tabindex="-1">AND Gate</h2>
-            <p class="card-subtitle">For AND aget, y = 1 only when both inputs are 1. (You already see this in Chapter 1). Now you can also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
+            <p class="card-subtitle">For an AND gate, y = 1 only when both inputs are 1. (You already saw this in Chapter 1.) Now you can also set the weights. Tune w₁, w₂, and b so only the orange diamond is <span class="c-cyan">shaded (ŷ = 1)</span>.</p>
           </div>
           <div class="header-actions">
             <span id="and-status" class="status-pill fail" role="status"></span>
@@ -1363,23 +1392,20 @@
               <div id="and-controls"></div>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Truth table</span>
-                <span class="mono">Goal: all PASS</span>
+            <div class="gate-cards">
+              <div class="gate-card">
+                <h3 class="gate-title">Truth Table of AND&nbsp;Gate</h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="and-truth"></tbody>
+                </table>
               </div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th class="col-z">z</th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:37%"><col style="width:29%"></colgroup>
+                  <thead><tr><th>Weighted Sum:&nbsp;<span class="sym">z</span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="and-tbody"></tbody>
                 </table>
               </div>
@@ -1409,7 +1435,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 4 of 9 &middot; Single neuron</span>
             <h2 id="title-or" class="card-title" tabindex="-1">OR Gate</h2>
-            <p class="card-subtitle">For OR gate, y = 1 when at least one input is 1. Seperate all three orange diamonds from the blue circle.</p>
+            <p class="card-subtitle">For an OR gate, y = 1 when at least one input is 1. Separate all three orange diamonds from the blue circle.</p>
           </div>
           <div class="header-actions">
             <span id="or-status" class="status-pill fail" role="status"></span>
@@ -1428,23 +1454,20 @@
               <div id="or-controls"></div>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Truth table</span>
-                <span class="mono">Goal: all PASS</span>
+            <div class="gate-cards">
+              <div class="gate-card">
+                <h3 class="gate-title">Truth Table of OR&nbsp;Gate</h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="or-truth"></tbody>
+                </table>
               </div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th class="col-z">z</th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:37%"><col style="width:29%"></colgroup>
+                  <thead><tr><th>Weighted Sum:&nbsp;<span class="sym">z</span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="or-tbody"></tbody>
                 </table>
               </div>
@@ -1493,23 +1516,20 @@
               <div id="nand-controls"></div>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Truth table</span>
-                <span class="mono">Goal: all PASS</span>
+            <div class="gate-cards">
+              <div class="gate-card">
+                <h3 class="gate-title">Truth Table of NAND&nbsp;Gate</h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="nand-truth"></tbody>
+                </table>
               </div>
-              <div class="table-scroll">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th class="col-z">z</th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:37%"><col style="width:29%"></colgroup>
+                  <thead><tr><th>Weighted Sum:&nbsp;<span class="sym">z</span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="nand-tbody"></tbody>
                 </table>
               </div>
@@ -1539,7 +1559,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 6 of 9 &middot; Two neurons</span>
             <h2 id="title-seq" class="card-title" tabindex="-1">OR + NOT makes a NOR gate</h2>
-            <p class="card-subtitle"> N₁ (OR gate) and N₂ (NOT gate) are in series connection. Instead of flipping w₁₁ and w₁₂, tune <strong>N₂</strong> to flip its output and make orange diamond on the <span class="c-emerald">shaded</span> side. Together, they makes a NOR gate.</p>
+            <p class="card-subtitle">N₁ (OR gate) and N₂ (NOT gate) are connected in series. Instead of flipping w₁₁ and w₁₂, tune <strong>N₂</strong> to flip its output and put the orange diamond on the <span class="c-emerald">shaded</span> side. Together, they make a NOR gate.</p>
           </div>
           <div class="header-actions">
             <span id="seq-status" class="status-pill fail" role="status"></span>
@@ -1562,24 +1582,20 @@
               <p class="net-note" id="seq-note"></p>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Truth table</span>
-                <span class="mono">Goal: all PASS</span>
-              </div>
-              <div class="table-scroll">
+            <div class="gate-cards">
+              <div class="gate-card">
+                <h3 class="gate-title">Truth Table of NOR&nbsp;Gate</h3>
                 <table class="data-table compact">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th>h<sub>1</sub></th>
-                      <th class="col-z">z<sub>2</sub></th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+                  <colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="seq-truth"></tbody>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:12%"><col style="width:29.5%"><col style="width:32.5%"><col style="width:26%"></colgroup>
+                  <thead><tr><th>h<sub>1</sub></th><th>Weighted Sum:&nbsp;<span class="sym">z<sub>2</sub></span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="seq-tbody"></tbody>
                 </table>
               </div>
@@ -1603,7 +1619,7 @@
 
         <div class="svg-stage">
           <div class="svg-head">
-            <span><strong>Neuron network layout</span>
+            <span><strong>Neural network layout</strong></span>
             <div class="seg-toggle" id="seq-trace" role="group" aria-label="Choose an input pair to follow"></div>
           </div>
           <div id="seq-schematic"></div>
@@ -1618,7 +1634,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 7 of 9 &middot; A two-layer network</span>
             <h2 id="title-xor" class="card-title" tabindex="-1">XOR Gate</h2>
-            <p class="card-subtitle">XOR outputs 1 when exactly one input is 1. We need two boundary lines: <strong>H₁ (OR gate)</strong> and <strong>H₂ (NAND gate)</strong>, and additionally an <strong>O (AND gate)</strong> to seperate two groups and put two orange diamond into the shaded area.</p>
+            <p class="card-subtitle">XOR outputs 1 when exactly one input is 1. We need two boundary lines: <strong>H₁ (OR gate)</strong> and <strong>H₂ (NAND gate)</strong>, and additionally an <strong>O (AND gate)</strong> to separate the two groups and put the two orange diamonds into the shaded area.</p>
           </div>
           <div class="header-actions">
             <span id="xor-status" class="status-pill fail" role="status"></span>
@@ -1641,25 +1657,20 @@
               <p class="net-note" id="xor-note"></p>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Truth table</span>
-                <span class="mono">Goal: all PASS</span>
-              </div>
-              <div class="table-scroll">
+            <div class="gate-cards is-wide">
+              <div class="gate-card">
+                <h3 class="gate-title">Truth Table of XOR&nbsp;Gate</h3>
                 <table class="data-table compact">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th>h<sub>1</sub></th>
-                      <th>h<sub>2</sub></th>
-                      <th class="col-z">z<sub>o</sub></th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+                  <colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="xor-truth"></tbody>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:10%"><col style="width:10%"><col style="width:27.5%"><col style="width:29%"><col style="width:23.5%"></colgroup>
+                  <thead><tr><th>h<sub>1</sub></th><th>h<sub>2</sub></th><th>Weighted Sum:&nbsp;<span class="sym">z<sub>o</sub></span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="xor-tbody"></tbody>
                 </table>
               </div>
@@ -1684,7 +1695,7 @@
 
         <div class="svg-stage">
           <div class="svg-head">
-            <span><strong>Multilayer perceptron (MLP, a simple form of neuron network)</span>
+            <span><strong>Multilayer perceptron (MLP, a simple form of neural network)</strong></span>
             <div class="seg-toggle" id="xor-trace" role="group" aria-label="Choose an input pair to follow"></div>
           </div>
           <div id="xor-schematic"></div>
@@ -1704,7 +1715,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 8 of 9 &middot; More than binary inputs</span>
             <h2 id="title-rand" class="card-title" tabindex="-1">Classify Eight Points</h2>
-            <p class="card-subtitle">For some case (linearly separable problems), perceptron can handle non-binary inputs. Get all the orange diamonds into the <span class="c-cyan">shaded</span> group.</p>
+            <p class="card-subtitle">For some cases (linearly separable problems), a perceptron can handle non-binary inputs. Get all the orange diamonds into the <span class="c-cyan">shaded</span> group.</p>
           </div>
           <div class="header-actions">
             <span id="rand-status" class="status-pill fail" role="status"></span>
@@ -1724,23 +1735,20 @@
               <div id="rand-controls"></div>
             </div>
 
-            <div class="table-section">
-              <div class="section-kicker">
-                <span>Data table</span>
-                <span class="mono">Goal: all PASS</span>
-              </div>
-              <div class="table-scroll">
+            <div class="gate-cards">
+              <div class="gate-card">
+                <h3 class="gate-title">Data Table of Eight&nbsp;Points</h3>
                 <table class="data-table compact">
-                  <thead>
-                    <tr>
-                      <th>x<sub>1</sub></th>
-                      <th>x<sub>2</sub></th>
-                      <th>y</th>
-                      <th class="col-z">z</th>
-                      <th>ŷ</th>
-                      <th class="col-status">Status</th>
-                    </tr>
-                  </thead>
+                  <colgroup><col style="width:38%"><col style="width:38%"><col style="width:24%"></colgroup>
+                  <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>y</th></tr></thead>
+                  <tbody id="rand-truth"></tbody>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h3 class="gate-title">Perceptron’s Prediction <span class="gate-goal">Goal: all PASS</span></h3>
+                <table class="data-table compact">
+                  <colgroup><col style="width:34%"><col style="width:37%"><col style="width:29%"></colgroup>
+                  <thead><tr><th>Weighted Sum:&nbsp;<span class="sym">z</span></th><th>Predicted output:&nbsp;<span class="sym">ŷ</span></th><th>Status</th></tr></thead>
                   <tbody id="rand-tbody"></tbody>
                 </table>
               </div>
@@ -1769,8 +1777,8 @@
         <div class="card-header">
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 9 of 9 &middot; Wrap-up</span>
-            <h2 id="title-wrap" class="card-title" tabindex="-1">When Lineaer Isn’t Enough</h2>
-            <p class="card-subtitle">One perceptron can only draw the boundary with one line, it is very limited when compared to modern day AI.</p>
+            <h2 id="title-wrap" class="card-title" tabindex="-1">When Linear Isn’t Enough</h2>
+            <p class="card-subtitle">One perceptron can only draw the boundary with one line. It is very limited compared to modern-day AI.</p>
           </div>
           <div class="header-actions">
             <span class="status-pill pass">LAB COMPLETE</span>
@@ -1786,34 +1794,34 @@
               <span class="lg-item"><span class="lg-circle"></span> Apple</span>
               <span class="lg-item"><span class="lg-diamond"></span> Banana</span>
             </div>
-            <span class="concept-desc">Using weight and color hue, you can seperate apples from bananas. Data like this is called <strong>linearly separable</strong>.</span>
+            <span class="concept-desc">Using weight and color hue, you can separate apples from bananas. Data like this is called <strong>linearly separable</strong>.</span>
           </div>
           <div class="concept-tile">
             <div class="dp-head"><span class="concept-symbol c-rose">Failed one line boundary</span><span class="dp-count" id="dp2-count"></span></div>
-            <span class="concept-name">Overcook and undercook?</span>
+            <span class="concept-name">Overcooked or undercooked?</span>
             <div class="data-plot" id="dp2-plot"></div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-circle"></span> Failed batch</span>
               <span class="lg-item"><span class="lg-diamond"></span> Good batch</span>
               <span class="lg-item"><span class="lg-miss"></span> Wrong side</span>
             </div>
-            <span class="concept-desc">Making a good batch of cookie requires no overcook nor undercook. Since there are failors on all sides, linear seperation is not possible.</span>
+            <span class="concept-desc">A good batch of cookies is neither overcooked nor undercooked. Since there are failures on all sides, linear separation is not possible.</span>
           </div>
           <div class="concept-tile">
-            <div class="dp-head"><span class="concept-symbol c-violet">Multilayer nuerons</span><span class="dp-count" id="dp3-count"></span></div>
-            <span class="concept-name">Overcook and undercook: sovling with two-layer network</span>
+            <div class="dp-head"><span class="concept-symbol c-violet">Multilayer neurons</span><span class="dp-count" id="dp3-count"></span></div>
+            <span class="concept-name">Overcooked or undercooked: solving with a two-layer network</span>
             <div class="data-plot" id="dp3-plot"></div>
             <div class="canvas-legend">
               <span class="lg-item"><span class="lg-circle"></span> Failed batch</span>
               <span class="lg-item"><span class="lg-diamond"></span> Good batch</span>
             </div>
-            <span class="concept-desc">With four neurons, we can draw four lines. Paired with a fifth neuron (AND), we can achieve linear seperation with MLP.</span>
+            <span class="concept-desc">With four neurons, we can draw four lines. Paired with a fifth neuron (AND), we can separate the two groups with an MLP.</span>
           </div>
         </div>
 
         <div class="act-section">
-          <h3 class="act-title">Better active function: Step, Sigmoid, ReLU</h3>
-          <p class="card-subtitle">In modern machine learning and AI (with lot's lot's lot's of computation), we need better update rule between each neuron network layer. So a neural network can learn effectively.</p>
+          <h3 class="act-title">Better activation functions: Step, Sigmoid, ReLU</h3>
+          <p class="card-subtitle">In modern machine learning and AI (with lots and lots of computation), we need better activation functions between the layers so a neural network can learn effectively.</p>
           <div class="act-control" id="act-control"></div>
           <div class="concept-grid data-grid">
             <div class="concept-tile">
@@ -1838,8 +1846,8 @@
               <span class="concept-desc">The modern default for hidden layers because it is fast to compute and keeps a strong, constant slope of 1 for all positive values.</span>
             </div>
           </div>
-          <h3 class="act-title act-uses">See What Advanced Networks Can Seperate (Classify)</h3>
-          <p class="card-subtitle">The weights here were done by actual training. Check the difference of boundary layer between sigmoid and ReLU.</p>
+          <h3 class="act-title act-uses">See What Advanced Networks Can Separate (Classify)</h3>
+          <p class="card-subtitle">The weights here came from actual training. Compare the boundary lines for sigmoid and ReLU.</p>
           <div class="seg-toggle net-toggle" id="net-toggle" role="group" aria-label="Hidden layer function">
             <button type="button" class="seg-btn track-cyan" data-act="logistic">Sigmoid</button>
             <button type="button" class="seg-btn track-emerald" data-act="relu">ReLU</button>
@@ -1847,21 +1855,21 @@
           <div class="concept-grid data-grid net-grid">
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-cyan">Ring</span><span class="dp-count" id="net-ring-count"></span></div>
-              <span class="net-size">Neuron network model: one hidden layer and 8 neurons</span>
+              <span class="net-size">Neural network model: one hidden layer and 8 neurons</span>
               <div class="net-plot" id="net-ring"></div>
-              <span class="concept-desc">Overcook/undercook revisited.</span>
+              <span class="concept-desc">Overcooked/undercooked revisited.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-emerald">The S shape</span><span class="dp-count" id="net-moons-count"></span></div>
-              <span class="net-size">Neuron network model: one hidden layer annd 8 neurons</span>
+              <span class="net-size">Neural network model: one hidden layer and 8 neurons</span>
               <div class="net-plot" id="net-moons"></div>
-              <span class="concept-desc">The best linear seperation method can only get up to 92% accuracy.</span>
+              <span class="concept-desc">The best linear separation method can only get up to 92% accuracy.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-violet">Spiral</span><span class="dp-count" id="net-spiral-count"></span></div>
-              <span class="net-size">Neuron network model: two hidden layers and 16 neurons each</span>
+              <span class="net-size">Neural network model: two hidden layers and 16 neurons each</span>
               <div class="net-plot" id="net-spiral"></div>
-              <span class="concept-desc">The best linear seperation method can only get up to 68% accuracy.</span>
+              <span class="concept-desc">The best linear separation method can only get up to 68% accuracy.</span>
             </div>
           </div>
         </div>
@@ -2006,7 +2014,7 @@
          lines:   [{ p: {w1, w2, b}, color, dash }]
          predict: (outputs of each line) => 0 or 1, the final output for that region
          rows:    [{ x1, x2, y, yHat }]                                              */
-      function drawPlot(canvas, { lines, predict, rows, shade, center = 0.5, span = 2.1, coords = true, sideLabels = true, callout, traced }) {
+      function drawPlot(canvas, { lines, predict, rows, shade, center = 0.5, span = 2.1, coords = true, callout }) {
         const width = canvas.clientWidth, height = canvas.clientHeight;
         if (!width || !height) return;
         const dpr = Math.max(1, window.devicePixelRatio || 1);
@@ -2086,54 +2094,12 @@
         ctx.textAlign = "left"; ctx.textBaseline = "top";
         ctx.fillText("x₂", X(0) + 7, T + 3);
 
-        // Name each side, in the nearest clear spot to the center of the graph
-        const card = canvas.parentElement.querySelector(".eq-overlay");
-        const box = canvas.getBoundingClientRect();
-        const cr = card && card.getBoundingClientRect();
-        const clearance = (px, py) => {
-          let d = Math.min(px - L - 20, L + W - px - 20, py - T, T + H - py, Math.abs(px - X(0)) - 12, Math.abs(py - Y(0)) + 8);
-          rows.forEach((r) => {
-            d = Math.min(d, Math.hypot(px - X(r.x1), py - Y(r.x2)) - 14);
-            if (coords) d = Math.min(d, Math.hypot((px - X(r.x1) - 40) / 1.6, py - Y(r.x2) - 16));
-          });
-          lines.forEach(({ p }) => {
-            const n = Math.hypot(p.w1, p.w2);
-            if (n > EPS) d = Math.min(d, (Math.abs(net(p, xMin + (px - L) / unit, yMax - (py - T) / unit)) / n) * unit - 8);
-          });
-          if (callout) d = Math.min(d, Math.max(Math.abs(px - X(1)) - 100, Math.abs(py - Y(1) + 28) - 10));
-          if (cr) d = Math.min(d, Math.max(cr.left - box.left - px, px - cr.right + box.left, cr.top - box.top - py, py - cr.bottom + box.top) - 16);
-          return d;
-        };
-        ctx.font = "700 14px ui-monospace, Menlo, Consolas, monospace";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        if (sideLabels) [0, 1].forEach((side) => {
-          let best = null, bestScore = -Infinity;
-          for (let px = L + 24; px < L + W - 20; px += 14) {
-            for (let py = T + 14; py < T + H - 8; py += 14) {
-              const x = xMin + (px - L) / unit, y = yMax - (py - T) / unit;
-              if (predict(lines.map((l) => step(net(l.p, x, y)))) !== side) continue;
-              const c = clearance(px, py);
-              if (c < 14) continue;
-              const score = Math.min(c, 30) * 6 - Math.hypot(px - X(center), py - Y(center));
-              if (score > bestScore) { bestScore = score; best = [px, py]; }
-            }
-          }
-          if (!best) return;
-          ctx.fillStyle = side ? shade : "#a0d9ab";
-          ctx.fillText(`ŷ = ${side}`, best[0], best[1]);
-        });
-
         // Data points
-        rows.forEach((r, i) => {
+        rows.forEach((r) => {
           const px = X(r.x1), py = Y(r.x2);
           if (r.yHat !== r.y) {
             ctx.strokeStyle = COLOR.rose; ctx.lineWidth = 2.4;
             ctx.beginPath(); ctx.arc(px, py, 15, 0, Math.PI * 2); ctx.stroke();
-          }
-          if (i === traced) {
-            ctx.strokeStyle = "#dcffe2"; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
-            ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.stroke();
-            ctx.setLineDash([]);
           }
           ctx.fillStyle = r.y ? COLOR.orange : COLOR.blue;
           ctx.strokeStyle = "#050d08"; ctx.lineWidth = 1.6;
@@ -2221,7 +2187,7 @@
         const rows = gateRows([0, 0, 0, 1]);
         drawers[0] = () => drawPlot($("ch1-canvas"), {
           lines: [{ p: state, color: COLOR.cyan }], predict: (o) => o[0],
-          rows, shade: COLOR.cyan, sideLabels: false, callout: "Separate this from the rest"
+          rows, shade: COLOR.cyan, callout: "Separate this from the rest"
         });
         function render() {
           rows.forEach((r) => { r.yHat = step(net(state, r.x1, r.x2)); });
@@ -2285,13 +2251,14 @@
         });
         function render() {
           let pass = 0;
+          $(`${id}-truth`).innerHTML = card.rows.map((r) =>
+            `<tr><td>${cell(r.x1, inputDigits, inputDigits && 4)}</td><td>${cell(r.x2, inputDigits, inputDigits && 4)}</td><td>${r.y}</td></tr>`).join("");
           $(`${id}-tbody`).innerHTML = card.rows.map((r) => {
             const z = net(state, r.x1, r.x2);
             r.yHat = step(z);
             const ok = r.yHat === r.y;
             if (ok) pass++;
-            return `<tr><td>${cell(r.x1, inputDigits, inputDigits && 4)}</td><td>${cell(r.x2, inputDigits, inputDigits && 4)}</td><td>${r.y}</td>
-              <td>${cell(z, 2, 6)}</td><td class="out">${r.yHat}</td><td>${badge(ok)}</td></tr>`;
+            return `<tr><td>${cell(z, 2, 6)}</td><td class="out">${r.yHat}</td><td>${badge(ok)}</td></tr>`;
           }).join("");
           $(`${id}-eq`).innerHTML = neuronEq(state, color);
           report(chapter, setStatus(id, pass, card.rows.length));
@@ -2393,7 +2360,7 @@
       }
 
       /* Shared logic for the two network chapters */
-      function networkCard({ id, chapter, rows, start, solution, panes, forward, lines, predict, matches, cells, equations, schematic, altNote }) {
+      function networkCard({ id, chapter, rows, start, solution, panes, forward, lines, predict, matches, cells, equations, schematic, altNote, startPane = 0 }) {
         const state = { ...start };
         let traced = 1;
 
@@ -2415,7 +2382,7 @@
           host.appendChild(p.pane);
           p.params.forEach(([key, name]) => defs.push({ host: p.pane, color: p.color, key, name, min: -3, max: 3 }));
         });
-        select(0);
+        select(startPane);
 
         // Buttons that choose which input pair the schematic follows
         const traceBtns = rows.map((r, i) => {
@@ -2431,19 +2398,21 @@
         const updateSchematic = buildSchematic($(`${id}-schematic`), { id, ...schematic });
 
         drawers[chapter] = () => drawPlot($(`${id}-canvas`), {
-          lines: lines(state), predict: (o) => predict(state, o), rows, shade: COLOR.emerald, traced
+          lines: lines(state), predict: (o) => predict(state, o), rows, shade: COLOR.emerald
         });
 
         function render() {
           const ok = matches(state);
           let pass = 0;
+          const rowTag = (i) => `<tr${i === traced ? ' class="is-traced"' : ""}>`;
+          $(`${id}-truth`).innerHTML = rows.map((r, i) =>
+            `${rowTag(i)}<td>${r.x1}</td><td>${r.x2}</td><td>${r.y}</td></tr>`).join("");
           $(`${id}-tbody`).innerHTML = rows.map((r, i) => {
             const v = forward(state, r.x1, r.x2);
             r.yHat = v.y;
             const good = v.y === r.y;
             if (good) pass++;
-            return `<tr${i === traced ? ' class="is-traced"' : ""}><td>${r.x1}</td><td>${r.x2}</td><td>${r.y}</td>
-              ${cells(v).map((c) => `<td>${c}</td>`).join("")}<td class="out">${v.y}</td><td>${badge(good)}</td></tr>`;
+            return `${rowTag(i)}${cells(v).map((c) => `<td>${c}</td>`).join("")}<td class="out">${v.y}</td><td>${badge(good)}</td></tr>`;
           }).join("");
           panes.forEach((p) => { p.tab.textContent = `${p.label} ${ok[p.id] ? "✓" : "○"}`; });
           traceBtns.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === traced)));
@@ -2469,7 +2438,7 @@
         const n1 = (s) => ({ w1: s.w11, w2: s.w12, b: s.b1 });
         const out = (s, h) => step(s.v * h + s.b2);
         networkCard({
-          id: "seq", chapter: 5, rows: gateRows([1, 0, 0, 0]),
+          id: "seq", chapter: 5, startPane: 1, rows: gateRows([1, 0, 0, 0]),
           start: { w11: 1, w12: 1, b1: -0.5, v: 1, b2: -0.5 },
           solution: { w11: 1, w12: 1, b1: -0.5, v: -1, b2: 0.5 },
           panes: [
