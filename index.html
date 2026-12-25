@@ -1349,17 +1349,17 @@
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Input</span>
               <span class="ch2-summary-eq c-cyan">x₁, x₂ &isin; {0, 1}</span>
-              <span class="ch2-summary-desc">Change the value of w₁, w₂, and b to train the neuron.</span>
+              <span class="ch2-summary-desc">Inputs are fixed. w₁, w₂, and b can be tuned.</span>
             </div>
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Output</span>
               <span class="ch2-summary-eq c-violet">ŷ = 1 if z &ge; 0, else 0</span>
-              <span class="ch2-summary-desc">Here, a step function as the activation function.</span>
+              <span class="ch2-summary-desc">Here, a step function is used as the activation function.</span>
             </div>
             <div class="ch2-summary-card">
               <span class="ch2-summary-kicker">Check</span>
               <span class="ch2-summary-eq c-emerald">ŷ = y &rarr; PASS</span>
-              <span class="ch2-summary-desc">Fine tuned prediction can match ŷ to y.</span>
+              <span class="ch2-summary-desc">A fine-tuned prediction can match all ŷ to y.</span>
             </div>
           </div>
         </div>
@@ -2204,12 +2204,12 @@
       /* ==================== Chapter 2: interactive schematic ==================== */
       (function () {
         const info = {
-          inputs: ["x₁, x₂", "cyan", "<strong>Inputs.</strong> The coordinates of a point. For now, each one is 0 or 1."],
-          weights: ["× w₁, × w₂", "cyan", "<strong>Weights.</strong> Each input is multiplied by its weight. The weights set the slope of the line and which side is shaded."],
-          bias: ["× b", "amber", "<strong>Bias.</strong> A constant added to the sum. It shifts the line without changing the slope."],
-          sum: ["Σ", "emerald", "<strong>Weighted sum.</strong> <strong>z = w₁·x₁ + w₂·x₂ + b</strong>. The line on the graph is where z = 0."],
-          step: ["step(z)", "violet", "<strong>Step function</strong> Output = 1 if z ≥ 0; Output = 0 if z &lt; 0."],
-          output: ["ŷ", "emerald", "<strong>Output</strong> ŷ (“y-hat”) is the neuron’s prediction."]
+          inputs: ["x₁, x₂", "cyan", "<strong>Inputs:</strong> binary, so can only be 0 or 1."],
+          weights: ["× w₁, × w₂", "cyan", "<strong>Weights:</strong> Each input is multiplied by its weight. The weights set the slope of the line."],
+          bias: ["× b", "amber", "<strong>Bias:</strong> A constant added to the sum. It offsets the line without changing the slope."],
+          sum: ["Σ", "emerald", "<strong>Weighted sum:</strong> <strong>z = w₁·x₁ + w₂·x₂ + b</strong>. The boundary line on the graph is where z = 0."],
+          step: ["step(z)", "violet", "<strong>Step function:</strong> Output will be 1 if z ≥ 0 (shaded area); Output will be 0 if z &lt; 0."],
+          output: ["ŷ", "emerald", "<strong>Output:</strong> ŷ (“y-hat”) is the neuron’s prediction."]
         };
         const svg = $("ch2-svg"), bar = $("ch2-info-bar"), tag = $("ch2-info-badge"), eq = $("ch2-z-eq");
         const nodes = Array.from(svg.querySelectorAll(".ch2-node"));
