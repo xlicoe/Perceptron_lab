@@ -1778,7 +1778,7 @@
           <div class="card-title-group">
             <span class="card-eyebrow">Chapter 9 of 9 &middot; Wrap-up</span>
             <h2 id="title-wrap" class="card-title" tabindex="-1">When Linear Isn’t Enough</h2>
-            <p class="card-subtitle">One perceptron can only draw the boundary with one line. It is very limited compared to modern-day AI.</p>
+            <p class="card-subtitle">Perceptrons can only draw the boundary with lines. Its limitation triggered the first "AI winter" in the 1970s.</p>
           </div>
           <div class="header-actions">
             <span class="status-pill pass">LAB COMPLETE</span>
@@ -1794,7 +1794,7 @@
               <span class="lg-item"><span class="lg-circle"></span> Apple</span>
               <span class="lg-item"><span class="lg-diamond"></span> Banana</span>
             </div>
-            <span class="concept-desc">Using weight and color hue, you can separate apples from bananas. Data like this is called <strong>linearly separable</strong>.</span>
+            <span class="concept-desc">Using weight and color hue, you can separate apples from bananas. Data like this is <strong>linearly separable</strong>.</span>
           </div>
           <div class="concept-tile">
             <div class="dp-head"><span class="concept-symbol c-rose">Failed one line boundary</span><span class="dp-count" id="dp2-count"></span></div>
@@ -1815,13 +1815,13 @@
               <span class="lg-item"><span class="lg-circle"></span> Failed batch</span>
               <span class="lg-item"><span class="lg-diamond"></span> Good batch</span>
             </div>
-            <span class="concept-desc">With four neurons, we can draw four lines. Paired with a fifth neuron (AND), we can separate the two groups with an MLP.</span>
+            <span class="concept-desc">With four neurons, we can draw four lines. Plus a fifth neuron (AND), we can, in theory, separate the two groups with multilayers.</span>
           </div>
         </div>
 
         <div class="act-section">
-          <h3 class="act-title">Better activation functions: Step, Sigmoid, ReLU</h3>
-          <p class="card-subtitle">In modern machine learning and AI (with lots and lots of computation), we need better activation functions between the layers so a neural network can learn effectively.</p>
+          <h3 class="act-title">Better activation functions: Sigmoid and ReLU</h3>
+          <p class="card-subtitle">Modern neural network need better activation functions between the layers to learn effectively.</p>
           <div class="act-control" id="act-control"></div>
           <div class="concept-grid data-grid">
             <div class="concept-tile">
@@ -1829,14 +1829,14 @@
               <span class="concept-name">Good for: single-layer perceptrons</span>
               <div class="data-plot" id="act-step"></div>
               <div class="act-read"><span>output <strong id="act-step-out"></strong></span><span>slope <strong class="c-rose" id="act-step-slope"></strong></span></div>
-              <span class="concept-desc">Too rigid for training multi-layer networks because its completely flat slope gives gradient descent zero direction on how to adjust weights.</span>
+              <span class="concept-desc">Too rigid for training multi-layer networks sicen it cannot do the magic of gradient descent.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-cyan">Sigmoid</span><span class="dp-count">1 / (1 + e<sup>−z</sup>)</span></div>
               <span class="concept-name">Good for: Binary classification outputs (e.g. cats or dogs)</span>
               <div class="data-plot" id="act-sigmoid"></div>
               <div class="act-read"><span>output <strong id="act-sigmoid-out"></strong></span><span>slope <strong class="c-cyan" id="act-sigmoid-slope"></strong></span></div>
-              <span class="concept-desc">Smooth enough to let gradient descent work but will slow down your learning.</span>
+              <span class="concept-desc">Smooth enough to let gradient descent work but the learning can be slow.</span>
             </div>
             <div class="concept-tile">
               <div class="dp-head"><span class="concept-symbol c-emerald">ReLU</span><span class="dp-count">max(0, z)</span></div>
@@ -1847,7 +1847,7 @@
             </div>
           </div>
           <h3 class="act-title act-uses">See What Advanced Networks Can Separate (Classify)</h3>
-          <p class="card-subtitle">The weights here came from actual training. Compare the boundary lines for sigmoid and ReLU.</p>
+          <p class="card-subtitle">Real training examples. Check the boundary line difference between sigmoid and ReLU.</p>
           <div class="seg-toggle net-toggle" id="net-toggle" role="group" aria-label="Hidden layer function">
             <button type="button" class="seg-btn track-cyan" data-act="logistic">Sigmoid</button>
             <button type="button" class="seg-btn track-emerald" data-act="relu">ReLU</button>
